@@ -13,14 +13,27 @@ This is reflected in how the data's structure represents a living city; the core
 While admittely politically biased, I try to present to players the dilemnas of building and managing a city whithin realistic economic, social and environmental constraints.
 
 ## front-end
-All is developed from scratch from my own component library (a templating system with fine-grain updates wrapped around custom components). Since it's a personal project, I wanted to use what the up-to-date web standards offer, without dependencies nor bundler. So only a standalone Typescript compiler (>v7) is used locally.
+All is developed from scratch from my own component library (a templating system with fine-grain updates wrapped around custom components). Since it's a personal project, I wanted to use what the up-to-date web standards offer, without dependencies nor bundler. So only a standalone Typescript compiler (>=v7) is used locally.
 ## back-end
-All is developed in Go and uses Postgresql for database. I'm primarily a front-end dev and used some AI assistance for parts of the code (~5-10% of the whole back-end code). The dependencies are `pgx` as Postgresql driver and `sqlc` for SQL queries.
+**A city's player is simulated on the server, so this is the heart of the project.**
+
+All is developed in Go and uses Postgresql for database. I'm primarily a front-end dev and used some AI assistance for parts of the code (~5-10% of the whole back-end code, specifically for Postgresql particular idioms). The dependencies are `pgx` as Postgresql driver and `sqlc` for SQL queries.
+
+I want to emphasize that I find these libraries top-notch and send my gratitude to the devs that wrote those.
+
+To simulate a city, many "game-loops", running at regular intervals, operate on chunks of the city's grid.\
+Server-side-events push the newest city's state to front-end while the player is connected.\
+(**even if the player is not connected, his/her city is continually being simulated server-side**).
+
+Those "game-loops" *decide* what buildings to spawn, what quantity of traffic is generated between workers and employers, what quantity of pollution is diffused to its surrouding, among other data points (land_value, education_level, health_level, criminality, budget, and more...).
+
+I wrote the algorithms that drive these "game-loops" with some randomness injected, so that the state of a city cannot be deterministic, derived or predicted by previous actions.
+
+
 
 
 ### all files in this repo are mirrored from SourceHut and might not be up-to-date.
 ### last update to Github: 25 November, 2026.
 - back: https://git.sr.ht/~danihall/foss-eco-simcity-hex-back
-- tracker-back: https://todo.sr.ht/~danihall/foss-eco-simcity-hex-back-tracker
 - front: https://git.sr.ht/~danihall/foss-eco-simcity-hex-front
-- tracker-front: https://todo.sr.ht/~danihall/foss-eco-sim-city-hex-front-tracket
+- tracker: https://todo.sr.ht/~danihall/foss-eco-simcity-hex-tracker
