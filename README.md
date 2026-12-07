@@ -10,7 +10,7 @@ Managing a city involves making choices, and I try to drive players'decisions to
 But of course, one can create a city with different goals in mind, which will impact citizen lifes in different ways.
 
 This is reflected in how the data's structure represents a living city; the core idea is that, from a city's data, naturally emerges the issues I want to pinpoint.
-While admittely politically biased, I try to present to players the dilemnas of building and managing a city whithin realistic economic, social and environmental constraints.
+I try to present to players the dilemnas of building and managing a city whithin realistic economic, social and environmental constraints.
 
 ## front-end
 All is developed from scratch from my own component library (a templating system with fine-grain updates wrapped around custom components). Since it's a personal project, I wanted to use what the up-to-date web standards offer, without dependencies nor bundler. So only a standalone Typescript compiler (>=v7) is used locally.
