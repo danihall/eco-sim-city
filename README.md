@@ -17,7 +17,7 @@ All is developed from scratch from my own component library (a templating system
 ## back-end
 **A city's player is simulated on the server, so this is the heart of the project.**
 
-All is developed in Go and uses Postgresql for database. I'm primarily a front-end dev and used some AI assistance for parts of the code (~5-10% of the whole back-end code, specifically for Postgresql particular idioms). The dependencies are `pgx` as Postgresql driver and `sqlc` for SQL queries.
+All is developed in Go and uses Postgresql for database. I used some AI assistance for parts of the code (specifically for some Postgresql particular idioms) so ~90% of the code is written by me (the rest was of course checked, vetted and compared against various code examples I found by old-school search). The dependencies are `pgx` as Postgresql driver and `sqlc` for SQL queries.
 
 I want to emphasize that I find these libraries top-notch and send my gratitude to the devs that wrote those.
 
