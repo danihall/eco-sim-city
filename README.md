@@ -21,7 +21,7 @@ All is developed in Go and uses Postgresql for database. I used some AI assistan
 
 I want to emphasize that I find these libraries top-notch and send my gratitude to the devs that wrote those.
 
-To simulate a city, many "game-loops", running at regular intervals, operate on chunks of the city's grid.\
+In order to simulate a city, many "game-loops" (go-routines), running at regular intervals, operate on chunks of the city's grid.\
 Server-side-events push the newest city's state to front-end while the player is connected.\
 (**even if the player is not connected, his/her city is continually being simulated server-side**).
 
