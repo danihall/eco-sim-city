@@ -55,8 +55,9 @@ func (s *Store) AllKindsBudget(
 		kind_budget := &response[index]
 
 		city_kinds_budget[kind_budget.KindID] = core.KindBudget{
-			TaxRate:     uint8(kind_budget.TaxRate),
-			FundingRate: uint8(kind_budget.FundingRate),
+			SuperKindName: core.SuperKindType(kind_budget.SuperKindID),
+			TaxRate:       uint8(kind_budget.TaxRate),
+			FundingRate:   uint8(kind_budget.FundingRate),
 		}
 	}
 
@@ -80,7 +81,30 @@ func (s *Store) CityBalance(ctx context.Context, city_id int32) (core.CityBalanc
 	return city_balance, nil
 }
 
-// TODO impl dat shit
-func (s *Store) Budget(ctx context.Context, city_id int32, params []core.KindBudget) error {
+func (s *Store) UpdateBudget(ctx context.Context, city_id int32, params []core.KindBudget) error {
+	queries := s.q(ctx)
+
+	batch_params := sqlc.UpdateCityKindsBudgetParams{
+		CityID:       city_id,
+		TaxRates:     make([]int16, len(params)),
+		FundingRates: make([]int16, len(params)),
+		Kinds:        make([]int16, len(params)),
+	}
+
+	for index, param := range params {
+		if param.KindName == core.KindType(batch_params.Kinds[index]) {
+			continue
+		}
+
+		batch_params.TaxRates[index] = int16(param.TaxRate)
+		batch_params.FundingRates[index] = int16(param.FundingRate)
+		batch_params.Kinds[index] = int16(param.KindName)
+	}
+
+	err := queries.UpdateCityKindsBudget(ctx, batch_params)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }

@@ -17,9 +17,7 @@ class BaseComponentClass extends HTMLElement {
         if (should_render) {
             const constructor = this.constructor;
             if (constructor.useShadowDOM) {
-                this.attachShadow({
-                    mode: "open",
-                }).adoptedStyleSheets = constructor.css ?? [];
+                this.attachShadow({ mode: "open" }).adoptedStyleSheets = constructor.css ?? [];
             }
         }
         else {

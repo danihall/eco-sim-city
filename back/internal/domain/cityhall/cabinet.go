@@ -20,6 +20,7 @@ type Administrator interface {
 	Delete(ctx context.Context, city_id int32) error
 	CheckIfExists(ctx context.Context, city_id int32) (bool, error)
 	GetCities(ctx context.Context) ([]int32, error)
+	GetCityFromEmail(ctx context.Context, email string) (int32, []byte, error)
 }
 
 type Reporter interface {

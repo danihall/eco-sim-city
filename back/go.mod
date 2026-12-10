@@ -2,11 +2,11 @@ module git.sr.ht/~danihall/foss-eco-simcity-hex-back
 
 go 1.27.1
 
-require github.com/joho/godotenv v1.5.1
-
 require (
+	github.com/gorilla/sessions v1.4.0
 	github.com/jackc/pgx/v5 v5.8.0
 	github.com/jackc/tern/v2 v2.3.6
+	github.com/joho/godotenv v1.5.1
 	github.com/lmittmann/tint v1.1.3
 	go.uber.org/automaxprocs v1.6.0
 	golang.org/x/crypto v0.46.0
@@ -19,6 +19,7 @@ require (
 	github.com/Masterminds/semver/v3 v3.3.0 // indirect
 	github.com/Masterminds/sprig/v3 v3.3.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/gorilla/securecookie v1.1.2 // indirect
 	github.com/huandu/xstrings v1.5.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect

@@ -1,0 +1,7 @@
+// These could be numbers for slightly better performance.
+const TEXT_OR_ELEMENT = "text_or_el";
+const ATTR_STD = "attr_std";
+const ATTR_BOOL = "attr_bool";
+const CLASS_BOOL = "class_bool";
+const DATA = "data";
+export { TEXT_OR_ELEMENT, ATTR_STD, ATTR_BOOL, CLASS_BOOL, DATA };

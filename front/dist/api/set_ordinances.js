@@ -1,4 +1,5 @@
 import { getCityID } from "utils";
+import { versions } from "./_cache-control.js";
 async function setOrdinances(form_data) {
     const method = "PUT";
     const headers = { "Content-Type": "application/json" };
@@ -12,5 +13,6 @@ async function setOrdinances(form_data) {
         const reason = await response.text();
         throw new Error(`${response.status}\n${reason}`);
     }
+    versions.ordinances++;
 }
 export { setOrdinances };

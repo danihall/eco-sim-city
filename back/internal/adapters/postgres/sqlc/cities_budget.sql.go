@@ -13,6 +13,7 @@ import (
 
 type CreateCityBudgetParams struct {
 	CityID      int32         `db:"city_id"`
+	SuperKindID int16         `db:"super_kind_id"`
 	KindID      core.KindType `db:"kind_id"`
 	TaxRate     int16         `db:"tax_rate"`
 	FundingRate int16         `db:"funding_rate"`
@@ -20,6 +21,7 @@ type CreateCityBudgetParams struct {
 
 const getCityAllKindsBudget = `-- name: GetCityAllKindsBudget :many
 SELECT
+    super_kind_id,
     kind_id,
     tax_rate,
     funding_rate
@@ -28,6 +30,7 @@ WHERE city_id = $1
 `
 
 type GetCityAllKindsBudgetRow struct {
+	SuperKindID int16         `db:"super_kind_id"`
 	KindID      core.KindType `db:"kind_id"`
 	TaxRate     int16         `db:"tax_rate"`
 	FundingRate int16         `db:"funding_rate"`
@@ -42,7 +45,12 @@ func (q *Queries) GetCityAllKindsBudget(ctx context.Context, cityID int32) ([]Ge
 	var items []GetCityAllKindsBudgetRow
 	for rows.Next() {
 		var i GetCityAllKindsBudgetRow
-		if err := rows.Scan(&i.KindID, &i.TaxRate, &i.FundingRate); err != nil {
+		if err := rows.Scan(
+			&i.SuperKindID,
+			&i.KindID,
+			&i.TaxRate,
+			&i.FundingRate,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -76,4 +84,37 @@ func (q *Queries) GetCityKindBudget(ctx context.Context, arg GetCityKindBudgetPa
 	var i GetCityKindBudgetRow
 	err := row.Scan(&i.TaxRate, &i.FundingRate)
 	return i, err
+}
+
+const updateCityKindsBudget = `-- name: UpdateCityKindsBudget :exec
+UPDATE
+    mutable.cities_budget AS _kind_budget
+SET
+    tax_rate = _params.tax_rate,
+    funding_rate = _params.funding_rate
+FROM ROWS FROM(
+    UNNEST($2::SMALLINT[]),
+    UNNEST($3::SMALLINT[]),
+    UNNEST($4::SMALLINT[])
+) AS _params(tax_rate, funding_rate, kind)
+WHERE
+    _kind_budget.city_id = $1
+    AND _kind_budget.kind_id = _params.kind
+`
+
+type UpdateCityKindsBudgetParams struct {
+	CityID       int32   `db:"city_id"`
+	TaxRates     []int16 `db:"tax_rates"`
+	FundingRates []int16 `db:"funding_rates"`
+	Kinds        []int16 `db:"kinds"`
+}
+
+func (q *Queries) UpdateCityKindsBudget(ctx context.Context, arg UpdateCityKindsBudgetParams) error {
+	_, err := q.db.Exec(ctx, updateCityKindsBudget,
+		arg.CityID,
+		arg.TaxRates,
+		arg.FundingRates,
+		arg.Kinds,
+	)
+	return err
 }

@@ -1,10 +1,11 @@
 include ../../.env
 
 email ?= didi@test.com
+password ?= sisilafamille
 
 .PHONY: city-create
 city-create:
-	@curlie -v POST ":$(APP_PORT)/city" email=$(email) password=sisilafamille name=new-city mayor_name=dani
+@curlie -v POST ":$(APP_PORT)/city" email=$(email) password=$(password) name=new-city mayor_name=dani
 
 .PHONY: city-delete
 city-delete:
@@ -57,6 +58,14 @@ revoke-ordinance:
 .PHONY: get-all-ordinances
 get-all-ordinances:
 	@curlie -v GET ":$(APP_PORT)/city/$(id)/ordinances"
+
+.PHONY: login
+login:
+	@curlie -v POST ":$(APP_PORT)/login" email=$(email) password=$(password)
+
+.PHONY: logout
+logout:
+	@curlie -v GET ":$(APP_PORT)/city/$(id)/logout"
 
 # todo
 .PHONY: get-tiles-spatial-values

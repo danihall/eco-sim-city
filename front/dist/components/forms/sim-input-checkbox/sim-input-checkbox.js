@@ -6,7 +6,7 @@ import css_input from "./sim-input-checkbox.css" with { type: "css" };
  * This component is inserted without a Shadow DOM in order to
  * natively participate in its parent `<form>`.
  */
-class InputCheckbox extends UdonComponent {
+class SimInputCheckbox extends UdonComponent {
     static css = [css_global, css_fonts, css_input];
     static useShadowDOM = false;
     render() {
@@ -28,12 +28,12 @@ class InputCheckbox extends UdonComponent {
             type="checkbox"
             name:=${this.name}
             id:=${this.name}
-            :checked:=${this.is_checked}
+            :required:=${Boolean(this.required)}
+            :checked:=${Boolean(this.is_checked)}
           />
-        <label class="text-regular" for:=${this.name}>${this.label}</label>
+        <label class="title-regular--small" for:=${this.name}>${this.label}</label>
 
-        ${popover}
-      `;
+        ${popover}`;
     }
     async onMounted() {
         this.#setCheckedState(this.is_checked);
@@ -54,5 +54,5 @@ class InputCheckbox extends UdonComponent {
         this.removeEventListener("change", this);
     }
 }
-window.customElements.define("input-checkbox", InputCheckbox);
-export { InputCheckbox };
+window.customElements.define("sim-input-checkbox", SimInputCheckbox);
+export { SimInputCheckbox };

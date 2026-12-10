@@ -1,18 +1,23 @@
 import { UdonComponent } from "components";
 class TestComponent extends UdonComponent {
-    class_name = (name = "test-container") => name;
-    slotted_content = (content = this.html `<div class="is-slotted">give me bacon</div>`) => content;
-    content_1 = (content = ["a"]) => content?.map((item) => this.html `<div>element content 1 ${item}</div>`);
-    content_2 = (content = this.html `<div style="background-color: lightblue">element content 2</div>`) => content;
-    coutnsisi = (count = 0) => count;
     render() {
         return this.html /* html */ `
-      <div style="border: 2px solid lightblue;" class:=${this.class_name}>
-          <slot>
+      <!--<div style="border: 2px solid lightblue;" class:=${this.class_name}>-->
+      <div>
+          <!--<sim-input-range name=""></sim-input-range>-->
+      </div>
+
+        <slot>
             ${this.slotted_content}
             ${this.content_1}
             ${this.content_2}
-          </slot>
+        </slot>
+
+          <p>
+            wesh=${this.count}
+          </p>
+          <div class:=${this.class_name}>yo</div>
+          <sub-component data::=${this.some_data}></sub-component>
 
           <!--<section>
             <div>
@@ -21,6 +26,12 @@ class TestComponent extends UdonComponent {
       </div>
       `;
     }
+    class_name = (name = "test-container") => name;
+    slotted_content = (content = this.html `<div class="is-slotted">give me bacon</div>`) => content;
+    content_1 = (content = null) => content?.map((item) => this.html `<div>element content 1 ${item}</div>`);
+    content_2 = (content = this.html `<div style="background-color: lightblue">element content 2</div>`) => content;
+    count = (count = "") => count;
+    some_data = Object.create(null);
     async onMounted() {
         this.update.slotted_content(this.html `<span>give me more bacon</span>`);
         this.update.content_1(["d", "e", "f", "g"]);

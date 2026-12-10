@@ -1,15 +1,14 @@
 ## fonts to test
 
-#### SERIF:
-- FreightDisp Pro Medium
-- Lora
-- Electra
-- Libre Caslon
-- merriweather
-- source serif 4
-- PT serif
-- Cardo
-- Neuton
+### SERIF:
+
+#### Google fonts
+- Fraunces
+- Newsreader
+- Besley
+- Literata
+- Alegreya
+- Roboto Serif
 
 #### SANS SERIF:
 - Rubik

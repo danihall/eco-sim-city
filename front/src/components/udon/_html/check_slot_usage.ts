@@ -23,7 +23,9 @@ function checkPotentialCorrectSlotUsage(component: any, comment: Comment, data: 
   ) {
     return true;
   }
-
+  if (data.constructor === Object && Object.keys(data).length === 0) {
+    return true;
+  }
   return false;
 }
 

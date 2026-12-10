@@ -88,3 +88,24 @@ func (q *Queries) GetCities(ctx context.Context) ([]int32, error) {
 	}
 	return items, nil
 }
+
+const getCityFromEmail = `-- name: GetCityFromEmail :one
+SELECT
+    id, password
+FROM
+    mutable.cities
+WHERE
+    email = $1
+`
+
+type GetCityFromEmailRow struct {
+	ID       int32  `db:"id"`
+	Password string `db:"password"`
+}
+
+func (q *Queries) GetCityFromEmail(ctx context.Context, email string) (GetCityFromEmailRow, error) {
+	row := q.db.QueryRow(ctx, getCityFromEmail, email)
+	var i GetCityFromEmailRow
+	err := row.Scan(&i.ID, &i.Password)
+	return i, err
+}

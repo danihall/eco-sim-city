@@ -1,4 +1,6 @@
 import type { ArtifactsKey, HeatmapKey, ZoneKey } from "constants";
+import type { KindName } from "assets";
+
 import { UdonComponent } from "components";
 import * as _ from "utils";
 import css_global from "../../../styles.css" with { type: "css" };
@@ -6,7 +8,7 @@ import css_menu from "./sim-menu.css" with { type: "css" };
 
 type MenuState = {
   selected_action: string | undefined;
-  selected_item: ArtifactsKey | ZoneKey | void;
+  selected_item: string | void;
 };
 
 declare module "components" {
@@ -59,8 +61,8 @@ class SimMenu extends UdonComponent {
         <button>destroy</button>
       </div>
 
-      <div data-action="ordinances">
-        <button>arrêtés municipaux</button>
+      <div data-action="budget">
+        <button>da budget</button>
       </div>
 
       <div data-action="query">

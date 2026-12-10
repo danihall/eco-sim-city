@@ -2,6 +2,7 @@ package core
 
 //go:generate stringer -type=KindType
 //go:generate go run ./scripts/generate_enums_json_methods.go -type=KindType
+//go:generate go run ./scripts/generate_mappings.go -type=KindType -map=KINDS -prefix=Kind
 type KindType uint8
 
 const (
@@ -55,7 +56,9 @@ type SocialClass struct {
 }
 
 type KindBudget struct {
-	KindName    KindType
-	TaxRate     uint8
-	FundingRate uint8
+	Label         string        `json:"label"`
+	SuperKindName SuperKindType `json:"super_kind_name"`
+	KindName      KindType      `json:"kind_name"`
+	TaxRate       uint8         `json:"tax_rate"`
+	FundingRate   uint8         `json:"funding_rate"`
 }

@@ -28,12 +28,13 @@ class SimPopover extends UdonComponent {
   #invoker: HTMLElement | null = null;
 
   render() {
+    const css_position = this.options.positionArea
+      ? `--position-area:${this.options.positionArea}`
+      : "";
+
     return this.html /* html */ `
-        <div popover id:=${this.options.name + "pop"}>
-            <div>
-                <p>${this.options.text}</p>
-                <div class="tip"></div>
-            </div>
+        <div popover id:=${this.options.name + "pop"} style:=${css_position}>
+            <p class="text-regular--small">${this.options.text}</p>
         </div>
       `;
   }

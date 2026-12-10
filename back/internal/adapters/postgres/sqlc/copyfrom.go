@@ -30,6 +30,7 @@ func (r *iteratorForCreateCityBudget) Next() bool {
 func (r iteratorForCreateCityBudget) Values() ([]interface{}, error) {
 	return []interface{}{
 		r.rows[0].CityID,
+		r.rows[0].SuperKindID,
 		r.rows[0].KindID,
 		r.rows[0].TaxRate,
 		r.rows[0].FundingRate,
@@ -41,7 +42,7 @@ func (r iteratorForCreateCityBudget) Err() error {
 }
 
 func (q *Queries) CreateCityBudget(ctx context.Context, arg []CreateCityBudgetParams) (int64, error) {
-	return q.db.CopyFrom(ctx, []string{"mutable", "cities_budget"}, []string{"city_id", "kind_id", "tax_rate", "funding_rate"}, &iteratorForCreateCityBudget{rows: arg})
+	return q.db.CopyFrom(ctx, []string{"mutable", "cities_budget"}, []string{"city_id", "super_kind_id", "kind_id", "tax_rate", "funding_rate"}, &iteratorForCreateCityBudget{rows: arg})
 }
 
 // iteratorForCreateCityTiles implements pgx.CopyFromSource.

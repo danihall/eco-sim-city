@@ -55,9 +55,7 @@ class BaseComponentClass<R extends ReactiveFields = {}> extends HTMLElement {
       const constructor = this.constructor as typeof UdonComponent;
 
       if (constructor.useShadowDOM) {
-        this.attachShadow({
-          mode: "open",
-        }).adoptedStyleSheets = constructor.css ?? [];
+        this.attachShadow({ mode: "open" }).adoptedStyleSheets = constructor.css ?? [];
       }
     } else {
       this.style.cssText = "display:none;";

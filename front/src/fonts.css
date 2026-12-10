@@ -8,6 +8,21 @@
     src: url("assets/BricolageGrotesque-Regular.woff2") format("woff2");
 }
 
+@font-face {
+    font-family: "SourceSerif4-Light";
+    src: url("assets/SourceSerif4-Light.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "SourceSerif4-Regular";
+    src: url("assets/SourceSerif4-Regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "SourceSerif4-Medium";
+    src: url("assets/SourceSerif4-Medium.woff2") format("woff2");
+}
+
 .title-regular {
     font-family: "BricolageGrotesque-Regular", sans-serif;
     font-size: 2.2rem;
@@ -18,19 +33,29 @@
     font-size: 1.8rem;
 }
 
-.text-regular {
+.title-regular--small {
     font-family: "BricolageGrotesque-Regular", sans-serif;
     font-size: 1rem;
 }
 
 .text-light {
-    font-family: "BricolageGrotesque-Light", sans-serif;
+    font-family: "SourceSerif4-Light", sans-serif;
     font-size: 1rem;
 }
 
 .text-light--small {
-    font-family: "BricolageGrotesque-Light", sans-serif;
+    font-family: "SourceSerif4-Light", sans-serif;
     font-size: 13px;
+}
+
+.text-regular {
+    font-family: "SourceSerif4-Regular", sans-serif;
+    font-size: 1rem;
+}
+
+.text-regular--small {
+    font-family: "SourceSerif4-Regular", sans-serif;
+    font-size: 0.9rem;
 }
 
 p,

@@ -8,7 +8,7 @@ import (
 )
 
 type TreasuryWriter interface {
-	Budget(ctx context.Context, city_id int32, params []core.KindBudget) error
+	UpdateBudget(ctx context.Context, city_id int32, params []core.KindBudget) error
 }
 
 type TreasuryReader interface {
@@ -55,9 +55,10 @@ func (b BudgetMaker) InitialBudget() []core.KindBudget {
 			}
 
 			budget = append(budget, core.KindBudget{
-				KindName:    kind,
-				TaxRate:     initial_tax_rate,
-				FundingRate: initial_funding_rate,
+				SuperKindName: super_kind,
+				KindName:      kind,
+				TaxRate:       initial_tax_rate,
+				FundingRate:   initial_funding_rate,
 			})
 		}
 	}

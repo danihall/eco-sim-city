@@ -5,6 +5,19 @@ import css_button_submit from "./sim-button-submit.css" with { type: "css" };
 class SimButtonSubmit extends UdonComponent {
     static css = [css_global, css_fonts, css_button_submit];
     static useShadowDOM = false;
+    render() {
+        return this.html /* html */ `
+      <button
+        type="submit"
+        class="title-regular--small"
+        :disabled:=${this.disabled}
+      >
+        <span>${this.action_wording}</span>
+
+        ${this.show_spinner}
+      </button>
+      `;
+    }
     #easing;
     disabled = (toggle = this.options?.disabled) => toggle;
     action_wording = (wording = this.options?.action_wording ?? "Valider") => {
@@ -31,7 +44,7 @@ class SimButtonSubmit extends UdonComponent {
         return wording;
     };
     show_spinner = (show = false) => (show ? this.html `<sim-spinner></sim-spinner>` : null);
-    // Other updater functions will be added when mounting the component.
+    // previous updater functions will be added when mounting the component.
     update = {
         state: (param) => {
             if (Object.hasOwn(param, "loading")) {
@@ -45,18 +58,6 @@ class SimButtonSubmit extends UdonComponent {
             }
         },
     };
-    render() {
-        return this.html /* html */ `
-      <button
-        type="submit"
-        class="text-regular"
-        :disabled:=${this.disabled}
-      >
-        <span>${this.action_wording}</span>
-        ${this.show_spinner}
-      </button>
-      `;
-    }
     async onMounted() {
         this.#easing = window.getComputedStyle(this).getPropertyValue("--easing") || "ease-in-out";
     }

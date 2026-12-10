@@ -21,6 +21,9 @@ function checkPotentialCorrectSlotUsage(component, comment, data) {
         data.every((item) => item instanceof DocumentFragment && item.firstElementChild)) {
         return true;
     }
+    if (data.constructor === Object && Object.keys(data).length === 0) {
+        return true;
+    }
     return false;
 }
 export { checkPotentialCorrectSlotUsage };

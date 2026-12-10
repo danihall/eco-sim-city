@@ -1,6 +1,6 @@
 import { setCityID } from "utils";
-// WIP: for now, hard-code it
-setCityID(1);
+
+// setCityID(1);
 
 //     new EventSource("http://localhost:3000/city/1/sse").addEventListener(
 //       "message",

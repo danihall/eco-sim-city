@@ -1,4 +1,3 @@
-import type { ArtifactName } from "assets";
 import { getCityID } from "utils";
 
 type DestroyArtifactPayload = {

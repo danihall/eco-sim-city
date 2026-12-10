@@ -141,6 +141,7 @@ func (s *Store) _createBudget(
 	for index := range initial_budget {
 		payload[index] = sqlc.CreateCityBudgetParams{
 			CityID:      city_id,
+			SuperKindID: int16(initial_budget[index].SuperKindName),
 			KindID:      initial_budget[index].KindName,
 			TaxRate:     int16(initial_budget[index].TaxRate),
 			FundingRate: int16(initial_budget[index].FundingRate),
@@ -214,7 +215,7 @@ func (s *Store) CheckIfExists(ctx context.Context, city_id int32) (bool, error) 
 
 	response, err := queries.CheckIfCityExists(ctx, city_id)
 	if err != nil {
-		return false, err
+		return false, getPostgresError(err)
 	}
 
 	return response, nil
@@ -226,10 +227,22 @@ func (s *Store) GetCities(ctx context.Context) ([]int32, error) {
 
 	response, err := queries.GetCities(ctx)
 	if err != nil {
-		return nil, err
+		return nil, getPostgresError(err)
 	}
 
 	return response, nil
+}
+
+// GetCityFromEmail implements Administrator.GetCityFromEmail
+func (s *Store) GetCityFromEmail(ctx context.Context, email string) (int32, []byte, error) {
+	queries := s.q(ctx)
+
+	response, err := queries.GetCityFromEmail(ctx, email)
+	if err != nil {
+		return 0, nil, getPostgresError(err)
+	}
+
+	return response.ID, []byte(response.Password), nil
 }
 
 // CityStats implements Reporter.CityStats

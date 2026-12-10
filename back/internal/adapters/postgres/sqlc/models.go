@@ -42,6 +42,7 @@ type MutableCitiesBalance struct {
 
 type MutableCitiesBudget struct {
 	CityID      int32         `db:"city_id"`
+	SuperKindID int16         `db:"super_kind_id"`
 	KindID      core.KindType `db:"kind_id"`
 	TaxRate     int16         `db:"tax_rate"`
 	FundingRate int16         `db:"funding_rate"`

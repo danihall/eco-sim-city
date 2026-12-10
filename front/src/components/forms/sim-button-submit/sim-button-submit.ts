@@ -28,6 +28,7 @@ type State = {
   disabled: boolean;
   wording: string;
 };
+
 type SimButtonSubmitComposite = {
   state: (param: Partial<State>) => void;
 };
@@ -37,6 +38,20 @@ class SimButtonSubmit extends UdonComponent<SimButtonSubmitUpdaters> {
   static useShadowDOM = false;
 
   declare options: SimButtonSubmitOptions | null;
+
+  render() {
+    return this.html /* html */ `
+      <button
+        type="submit"
+        class="title-regular--small"
+        :disabled:=${this.disabled}
+      >
+        <span>${this.action_wording}</span>
+
+        ${this.show_spinner}
+      </button>
+      `;
+  }
 
   #easing!: string;
 
@@ -70,7 +85,8 @@ class SimButtonSubmit extends UdonComponent<SimButtonSubmitUpdaters> {
     return wording;
   };
   show_spinner = (show = false) => (show ? this.html`<sim-spinner></sim-spinner>` : null);
-  // Other updater functions will be added when mounting the component.
+
+  // previous updater functions will be added when mounting the component.
   update = {
     state: (param: Partial<State>) => {
       if (Object.hasOwn(param, "loading")) {
@@ -84,19 +100,6 @@ class SimButtonSubmit extends UdonComponent<SimButtonSubmitUpdaters> {
       }
     },
   } as Updaters<SimButtonSubmitUpdaters & SimButtonSubmitComposite>;
-
-  render() {
-    return this.html /* html */ `
-      <button
-        type="submit"
-        class="text-regular"
-        :disabled:=${this.disabled}
-      >
-        <span>${this.action_wording}</span>
-        ${this.show_spinner}
-      </button>
-      `;
-  }
 
   async onMounted() {
     this.#easing = window.getComputedStyle(this).getPropertyValue("--easing") || "ease-in-out";

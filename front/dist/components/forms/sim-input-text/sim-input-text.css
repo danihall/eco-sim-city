@@ -1,0 +1,31 @@
+sim-input-text {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--border-radius-small);
+    border: var(--border-1-dimmed);
+    color: var(--black);
+    overflow: hidden;
+
+    & > label {
+        padding-block: var(--padding-y-small);
+        padding-inline: var(--padding-x-small);
+        background-color: var(--purple);
+
+        & + input {
+            appearance: none;
+            outline: none;
+            border: none;
+            padding-block: var(--padding-y-small);
+            padding-inline: var(--padding-x-small);
+            background-color: var(--pure-white);
+
+            &::placeholder {
+                color: var(--grey-strong);
+            }
+        }
+    }
+
+    &:has(input:user-invalid) {
+        border-color: var(--orange);
+    }
+}

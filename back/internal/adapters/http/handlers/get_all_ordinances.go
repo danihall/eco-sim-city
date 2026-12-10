@@ -22,8 +22,9 @@ func GetAllOrdinances(a *app.App) adapterhttp.CustomHandler {
 		}
 
 		return &adapterhttp.Response{
-			Body:   all_ordinances,
-			Status: http.StatusOK,
+			Body:         all_ordinances,
+			Status:       http.StatusOK,
+			CacheControl: "private, max-age=86400",
 		}, nil
 	}
 }

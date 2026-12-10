@@ -1,0 +1,75 @@
+:host {
+    display: block;
+
+    & > form {
+        & > header {
+            & > h2 {
+                color: var(--pure-black-dimmed);
+            }
+        }
+
+        & > fieldset {
+            margin-top: var(--vertical-rythm-small);
+            opacity: 0;
+            translate: 12px -2px;
+
+            &:first-of-type {
+                margin-top: var(--vertical-rythm-medium);
+            }
+
+            & > sim-input-range {
+                &:last-of-type {
+                    margin-top: var(--vertical-rythm-extra-small);
+                }
+
+                & > input {
+                    margin-left: auto;
+                }
+            }
+        }
+
+        & > footer {
+            & > sim-button-submit {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                opacity: 0;
+                translate: calc(var(--padding-x-large) / -2 + 20px) 50%;
+            }
+        }
+
+        &.make-appearance {
+            & > fieldset {
+                animation: showElement;
+                animation-duration: 60ms;
+                animation-fill-mode: forwards;
+                animation-timing-function: ease-out;
+                animation-delay: calc((var(--index)) * 50ms);
+            }
+
+            & > footer {
+                & > sim-button-submit {
+                    animation: showButton;
+                    animation-duration: 600ms;
+                    animation-fill-mode: forwards;
+                    animation-timing-function: var(--spring-easing);
+                    animation-delay: 300ms;
+                }
+            }
+        }
+    }
+}
+
+@keyframes showElement {
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes showButton {
+    to {
+        opacity: 1;
+        translate: calc(var(--padding-x-large) / -2) 50%;
+    }
+}

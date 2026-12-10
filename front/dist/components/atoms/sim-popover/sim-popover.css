@@ -1,17 +1,18 @@
 sim-popover {
     & > div[popover] {
-        position-area: block-start center;
+        position-area: var(--position-area, top center);
         width: max-content;
         max-width: 30vw;
         max-height: 50vh;
-        overflow: visible;
+        overflow: hidden;
         padding: 0;
         border: none;
         border-radius: var(--border-radius-large);
         background-color: #fefefc;
         box-shadow: var(--shadow-2);
         opacity: 0;
-        translate: 0 -16px;
+        translate: 0 -8px;
+        pointer-events: none;
 
         &:popover-open {
             animation: popoverSlideIn;
@@ -20,22 +21,9 @@ sim-popover {
             animation-fill-mode: forwards;
         }
 
-        & > div {
-            position: relative;
-            padding: var(--padding-y-medium) var(--padding-x-medium)
-                calc(var(--padding-y-medium) + 8px) var(--padding-x-medium);
-
-            & > .tip {
-                position: absolute;
-                top: 100%;
-                left: 50%;
-                translate: -50% 0;
-                width: 20px;
-                height: 16px;
-                clip-path: polygon(50% 100%, 100% 0%, 0% 0%);
-                background-color: var(--bg-color);
-                box-shadow: var(--shadow-2);
-            }
+        & > p {
+            padding: var(--padding-y-small) var(--padding-x-small)
+                calc(var(--padding-y-small) + 4px) var(--padding-x-small);
         }
     }
 }
@@ -43,6 +31,6 @@ sim-popover {
 @keyframes popoverSlideIn {
     to {
         opacity: 1;
-        translate: 0 -24px;
+        translate: 0 -16px;
     }
 }

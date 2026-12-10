@@ -7,17 +7,38 @@
         <title>foss-eco-simcity-hex-front</title>
         <link rel="icon" href="data:," />
         <link
+            crossorigin
             rel="preload"
             as="font"
             type="font/woff2"
             href="./public/dist/assets/BricolageGrotesque-Regular.woff2"
-            crossorigin
         />
         <link
             rel="preload"
             as="font"
             type="font/woff2"
             href="./public/dist/assets/BricolageGrotesque-Light.woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="./public/dist/assets/SourceSerif4-Light.woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="./public/dist/assets/SourceSerif4-Regular.woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="./public/dist/assets/SourceSerif4-Medium.woff2"
             crossorigin
         />
         <link rel="stylesheet" href="public/dist/styles.css" />
@@ -39,7 +60,8 @@
     </head>
 
     <body>
-        <!--<test-component></test-component>-->
+        <sim-input-text></sim-input-text>
+        <!--<sim-session-connect></sim-session-connect>
         <main>
             <sim-city>
                 <sim-canvas id="grid"></sim-canvas>
@@ -54,6 +76,7 @@
             </aside>
         </main>
 
+
         <footer>
             <div class="text-light">todo: sim-footer</div>
             <div class="text-regular">todo: sim-newsfeed</div>
@@ -61,13 +84,12 @@
 
         <sim-dialog id="generic"></sim-dialog>
 
-        <!-- renderless components -->
         <sim-build-pathway></sim-build-pathway>
         <sim-build-artifact></sim-build-artifact>
         <sim-update-zone></sim-update-zone>
         <sim-revert-zone></sim-revert-zone>
         <sim-get-city-traffic></sim-get-city-traffic>
         <sim-destroy-artifact></sim-destroy-artifact>
-        <sim-manage-ordinances></sim-manage-ordinances>
+        <sim-manage-budget></sim-manage-budget>-->
     </body>
 </html>

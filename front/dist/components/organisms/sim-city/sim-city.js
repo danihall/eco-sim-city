@@ -14,6 +14,9 @@ const pointer_events = [
 ];
 class SimCity extends UdonComponent {
     static css = [css];
+    render() {
+        return this.html /* html */ `<slot></slot>`;
+    }
     #camera = { x: 0, y: 0, zoom: 1 };
     #shared_buffers = {
         artifact_ids: new SharedArrayBuffer(TILES_COUNT * 1),
@@ -41,9 +44,6 @@ class SimCity extends UdonComponent {
         train_traffic: new Uint32Array(this.#shared_buffers.train_traffic),
         subway_traffic: new Uint32Array(this.#shared_buffers.subway_traffic),
     };
-    render() {
-        return this.html /* html */ `<slot></slot>`;
-    }
     async onMounted() {
         try {
             const tiles_bytes = await api.getAllTiles();

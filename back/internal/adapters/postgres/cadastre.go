@@ -274,7 +274,7 @@ func (s *Store) FromCity(
 	response_length := len(response)
 
 	if response_length != int(core.TilesCount) {
-		return nil, fmt.Errorf("abnormal tiles count for city, got: %d", response_length)
+		return nil, fmt.Errorf("abnormal tiles count for city %v, got: %d", city_id, response_length)
 	}
 
 	var city_tiles [core.TilesCount]core.Tile

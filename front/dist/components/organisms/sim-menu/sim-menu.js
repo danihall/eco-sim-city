@@ -37,8 +37,8 @@ class SimMenu extends UdonComponent {
         <button>destroy</button>
       </div>
 
-      <div data-action="ordinances">
-        <button>arrêtés municipaux</button>
+      <div data-action="budget">
+        <button>da budget</button>
       </div>
 
       <div data-action="query">

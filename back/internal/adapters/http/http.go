@@ -7,15 +7,14 @@ import (
 	"log/slog"
 	"net/http"
 	"strconv"
-	"strings"
-	"time"
 
 	"git.sr.ht/~danihall/foss-eco-simcity-hex-back/internal/domain"
 )
 
 type Response struct {
-	Body   any
-	Status int
+	Body         any
+	Status       int
+	CacheControl string
 }
 
 type BinaryBody struct {
@@ -33,10 +32,6 @@ func (h *HTTPError) Error() string {
 }
 
 var (
-	ErrPathInvalid = &HTTPError{
-		Reason: errors.New("invalid path"),
-		Status: http.StatusNotFound,
-	}
 	ErrPathInvalidNumber = &HTTPError{
 		Reason: errors.New("invalid number in path"),
 		Status: http.StatusBadRequest,
@@ -70,6 +65,8 @@ func _getError(err error) *HTTPError {
 
 func _mapErrKeyToStatusCode(key domain.ErrKey) int {
 	switch key {
+	case domain.ErrUnauthorized:
+		return http.StatusUnauthorized
 	case domain.ErrConflict:
 		return http.StatusConflict
 	case domain.ErrInvalid:
@@ -127,25 +124,13 @@ func (c CustomHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if len(response.CacheControl) > 0 {
+		w.Header().Set("Cache-Control", response.CacheControl)
+	} else {
+		w.Header().Set("Cache-Control", "no-store")
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(response.Status)
 	json.NewEncoder(w).Encode(response.Body)
-}
-
-func StrictURLMiddleware(h http.Handler) CustomHandler {
-	return func(w http.ResponseWriter, r *http.Request) (*Response, error) {
-		w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
-		w.Header().Set("Cross-Origin-Embedder-Policy", "require-corp")
-		w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
-
-		start := time.Now()
-		if strings.Contains(r.RequestURI, "//") {
-			return nil, ErrPathInvalid
-		}
-
-		h.ServeHTTP(w, r)
-		duration := time.Since(start)
-		slog.Info("api", "request URI", r.RequestURI, "response time", duration)
-		return nil, nil
-	}
 }

@@ -1,7 +1,24 @@
 :host {
     & button {
+        appearance: none;
+        display: block;
+        width: var(--button-icon-size);
+        height: var(--button-icon-size);
+        border: none;
+        padding-block: var(--padding-y-small);
+        padding-inline: var(--padding-x-small);
+        color: var(--black-dimmed);
+        background-color: var(--bg-color);
+        align-content: center;
+        cursor: default;
+
         &.is-toggled {
             color: #bada55;
+        }
+
+        & > i {
+            font-style: normal;
+            vertical-align: super;
         }
     }
 }

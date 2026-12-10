@@ -1,4 +1,5 @@
 import { getCityID } from "utils";
+import { versions } from "./_cache-control.js";
 
 type SetOrdinancePayload = {
   ordinance_names: OrdinanceType[];
@@ -20,6 +21,8 @@ async function setOrdinances(form_data: FormData): Promise<void> {
     const reason = await response.text();
     throw new Error(`${response.status}\n${reason}`);
   }
+
+  versions.ordinances++;
 }
 
 export { setOrdinances };

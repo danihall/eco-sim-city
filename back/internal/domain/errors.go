@@ -6,6 +6,7 @@ type ErrKey int
 
 const (
 	ErrConflict ErrKey = iota
+	ErrUnauthorized
 	ErrInvalid
 	ErrNotFound
 	ErrNotModified

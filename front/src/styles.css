@@ -7,10 +7,8 @@
 * {
     margin: 0;
     padding: 0;
-}
-
-* {
     min-width: 0;
+    scrollbar-width: thin;
 }
 
 html,
@@ -31,9 +29,16 @@ body {
     --pure-black-dimmed: #242220;
     --black: #333231;
     --black-dimmed: #4f4d48;
+    --black-very-dimmed: #5c5952;
 
     --green: #94ef4b;
     --green-dimmed: #c3fa99;
+
+    --yellow: #fadd0d;
+    --orange: #fd8123;
+    --blue: #4fc0f2;
+    --purple: #d978ff;
+    --red: #fd3d23cf;
 
     --shadow-1: 4px 4px 24px 0px rgba(0, 0, 0, 0.44);
     --shadow-2: 2px 6px 16px 0px rgba(0, 0, 0, 0.3);
@@ -48,18 +53,25 @@ body {
     --border-radius-medium: 7px;
     --border-radius-large: 12px;
 
-    --padding-x-small: 10px;
+    --padding-x-small: 12px;
     --padding-y-small: 5px;
     --padding-x-medium: 16px;
     --padding-y-medium: 8px;
     --padding-x-large: 48px;
     --padding-y-large: 32px;
 
+    --vertical-rythm-extra-small: 4px;
+    --vertical-rythm-very-small: 10px;
+    --vertical-rythm-small: 18px;
+    --vertical-rythm-medium: 32px;
+
     --bg-color: var(--grey);
     --bg-color-dimmed: var(--grey-dimmed);
 
     --bg-input-checked: var(--green);
     --bg-input-intent-uncheck: var(--green-dimmed);
+
+    --button-icon-size: 42px;
 
     --spring-easing: linear(
         0,
@@ -105,9 +117,46 @@ main {
     }
 }
 
+ul {
+    list-style-type: none;
+}
+
 hr {
     all: unset;
     display: block;
     height: 1px;
     background-color: var(--grey-strong);
+}
+
+.fieldset {
+    border: var(--border-2-dimmed);
+    border-radius: var(--border-radius-small);
+    padding-block: var(--padding-y-medium) calc(var(--padding-y-medium) + 6px);
+    padding-inline: var(--padding-x-medium);
+
+    & > legend {
+        font-family: "SourceSerif4-Regular", sans-serif;
+        font-size: 1rem;
+        padding-inline: var(--padding-x-small);
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+
+    &:hover {
+        border-color: var(--grey-strong);
+    }
+}
+
+.has-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 5px;
+    text-decoration-color: var(--grey-dimmed);
+}
+
+.has-underline--small {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--underline-color, var(--grey-dimmed));
 }

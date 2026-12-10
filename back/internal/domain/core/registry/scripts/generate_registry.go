@@ -26,6 +26,11 @@ type SuperKindKinds struct {
 	Kinds []core.KindType
 }
 
+type KindsLabel struct {
+	Name  core.KindType
+	Label string
+}
+
 type KindSocialClass struct {
 	KindName    core.KindType
 	SocialClass core.SocialClass
@@ -36,6 +41,7 @@ type generatorRegistry struct {
 	TransportNetworkArtifacts []core.ArtifactType
 	Relations                 []Relation
 	SuperKinds                []SuperKindKinds
+	Kinds                     []KindsLabel
 	SocialClasses             []KindSocialClass
 	Ordinances                []core.Ordinance
 }
@@ -119,6 +125,12 @@ var SuperKinds = map[core.SuperKindType][]core.KindType{
 {{- end}}
 }
 
+var Kinds = map[core.KindType]string{
+{{- range .Kinds}}
+	core.{{ .Name}}: "{{ .Label}}",
+{{- end}}
+}
+
 var SocialClasses = map[core.KindType]core.SocialClass{
 {{- range .SocialClasses}}
 	core.{{ .KindName}}: core.SocialClass{
@@ -172,6 +184,11 @@ func main() {
 				generator_data.SuperKinds[index].Kinds,
 				kind.Name,
 			)
+
+			generator_data.Kinds = append(generator_data.Kinds, KindsLabel{
+				Name:  kind.Name,
+				Label: kind.Label,
+			})
 
 			if super_kind.Name == core.Residential {
 				if kind.SocialClass == nil {

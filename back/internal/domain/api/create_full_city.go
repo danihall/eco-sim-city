@@ -26,7 +26,7 @@ func CreateFullCity(
 	sim *gameloops.Simulation,
 	email, password, name, mayor_name string,
 ) (int32, error) {
-	var new_city int32
+	var new_city_id int32
 
 	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
@@ -43,7 +43,7 @@ func CreateFullCity(
 	}
 
 	err = c.TaskForce.Executor.Task(ctx, func(task_ctx context.Context) error {
-		new_city, err = c.Cabinet.Administrator.Create(task_ctx, params)
+		new_city_id, err = c.Cabinet.Administrator.Create(task_ctx, params)
 		if err != nil {
 			return err
 		}
@@ -54,7 +54,7 @@ func CreateFullCity(
 		return 0, err
 	}
 
-	sim.Start(new_city)
+	sim.Start(new_city_id)
 
-	return new_city, nil
+	return new_city_id, nil
 }

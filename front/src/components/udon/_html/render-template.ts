@@ -1,16 +1,9 @@
-import type { InterpolationHint, TargetSelector } from "./compile_template.js";
+import type { InterpolationHint } from "./compile_template.js";
 
+import * as C from "./constants.js";
 import { getInterpolationConfig } from "./get_interpolation_config.js";
 import { checkPotentialCorrectSlotUsage } from "./check_slot_usage.js";
-
-import {
-  TEXT_OR_ELEMENT,
-  ATTR_STD,
-  ATTR_BOOL,
-  CLASS_BOOL,
-  DATA,
-  compileTemplate,
-} from "./compile_template.js";
+import { compileTemplate } from "./compile_template.js";
 import { hintSplitter } from "./hint_splitter.js";
 import { registerUpdater } from "./register_updater.js";
 import * as errors from "./errors.js";
@@ -63,7 +56,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
     const target_element = fragment.querySelector(`[__i${index}="${index}"]`)!;
 
     switch (type) {
-      case CLASS_BOOL: {
+      case C.CLASS_BOOL: {
         target_element.classList.toggle(name, initial_data);
 
         if (callback) {
@@ -80,7 +73,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
         comment.remove();
         break;
       }
-      case ATTR_BOOL: {
+      case C.ATTR_BOOL: {
         target_element.toggleAttribute(name, initial_data);
 
         if (callback) {
@@ -97,7 +90,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
         comment.remove();
         break;
       }
-      case ATTR_STD: {
+      case C.ATTR_STD: {
         _setAttributeValue(name, initial_data, target_element);
 
         if (callback) {
@@ -114,7 +107,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
         comment.remove();
         break;
       }
-      case DATA: {
+      case C.DATA: {
         if (!target_element) {
           console.error(errors.target_element_not_found(name, component));
           node = tree_walker.nextNode();
@@ -135,12 +128,13 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
         comment.remove();
         break;
       }
-      case TEXT_OR_ELEMENT: {
+      case C.TEXT_OR_ELEMENT: {
         const ok = checkPotentialCorrectSlotUsage(component, comment, initial_data);
         if (!ok) {
           throw Error(errors.incorrect_slot_usage(component));
         }
-
+        // If one wants to just render variable text,
+        // but with no initial_data, pass en empty string
         if (typeof initial_data === "string" || typeof initial_data === "number") {
           const text_node = document.createTextNode(initial_data.toString());
 
@@ -156,6 +150,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
             });
           }
         } else {
+          // If no initial_data for element, pass null or undefined.
           const slot =
             comment.parentElement instanceof HTMLSlotElement ? comment.parentElement : null;
           const range = document.createRange();

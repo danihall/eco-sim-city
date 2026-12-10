@@ -1,11 +1,6 @@
-const TEXT_OR_ELEMENT = "text_or_el";
-const ATTR_STD = "attr_std";
-const ATTR_BOOL = "attr_bool";
-const CLASS_BOOL = "class_bool";
-const DATA = "data";
+import * as C from "./constants.js";
 const REGEX_SPECIAL_ATTR = /[\w|\-|:]+(?=:="$|:=$|:='$)/;
 const REGEX_MARK = /\uE000(\d+)\uE001/;
-const textOrElementMark = (index) => `\uE000${index}\uE001`;
 /**
  * inserts a HTML comment where future interpolations will be placed.
  * These comments will be the "needle-in-a-haystack" that we can
@@ -14,16 +9,115 @@ const textOrElementMark = (index) => `\uE000${index}\uE001`;
  */
 function compileTemplate(chunks) {
     const { html, attribute_hints } = _parseHTML(chunks);
-    const template = Object.assign(document.createElement("template"), {
-        innerHTML: html,
+    const template = Object.assign(document.createElement("template"), { innerHTML: html });
+    _removeUserComments(template.content);
+    _insertTextOrElementComments(template.content);
+    template.content.prepend(..._convertAttributeHintsIntoComments(attribute_hints, template.content));
+    // console.log("COMPILED TEMPLATE:\n", template.innerHTML);
+    return template;
+}
+/**
+ * - Inserts markers for text or element.
+ * - Inserts css selectors to HTML tags so that they can be querySelector-ed.
+ * - Populate an array of hints related to those HTML tags
+ * to be injected later in the template.
+ *
+ * NOTE this will bug if using `<table>`.
+ */
+function _parseHTML(chunks) {
+    let html = "";
+    const attribute_hints = [];
+    chunks.forEach((part, index, array) => {
+        const has_loose_quote = part.startsWith('"') || part.startsWith("'");
+        if (index === array.length - 1) {
+            html += has_loose_quote ? part.slice(1) : part;
+            return;
+        }
+        const special_attribute = REGEX_SPECIAL_ATTR.exec(part);
+        // handle special attribute
+        if (special_attribute) {
+            const hint = _getHintFromSpecialAttribute(part, special_attribute[0], index);
+            const selector = `__i${index}="${index}"`;
+            const replacement = part.replace(part.slice(special_attribute.index), selector);
+            html += has_loose_quote ? replacement.slice(1) : replacement;
+            attribute_hints.push(hint);
+            return;
+        }
+        // if no special attribute this must be a text node or an element
+        html += part + _textOrElementMark(index);
     });
-    const comments_walker = document.createTreeWalker(template.content, NodeFilter.SHOW_COMMENT);
+    return { html, attribute_hints };
+}
+/**
+ * Depending on the special syntax used, create an object defining
+ * the "hint" for the type of interpolation to process in the component.
+ * This object will be allocated in an array of these "hints",
+ * the *compiler* will then insert them as `Comments` for the *renderer*.
+ */
+function _getHintFromSpecialAttribute(part, name, index) {
+    //class:any-css-class-name:=
+    if (name.startsWith("class:")) {
+        return {
+            type: C.CLASS_BOOL,
+            name: name.slice(6),
+            index,
+        };
+    }
+    // :disabled:=
+    if (name.startsWith(":")) {
+        return {
+            type: C.ATTR_BOOL,
+            name: name.slice(1),
+            index,
+        };
+    }
+    // any_json::=
+    if (name.endsWith(":")) {
+        return {
+            type: C.DATA,
+            name: name.slice(0, name.length - 1),
+            index,
+        };
+    }
+    // any-attribute-name:=
+    return {
+        type: C.ATTR_STD,
+        name: name,
+        index,
+    };
+}
+/**
+ * Use a unicode character to "mark" `Text` or `Element`
+ * interpolations detected in the template's component.
+ * @see {@link _parseHTML}
+ */
+function _textOrElementMark(index) {
+    return `\uE000${index}\uE001`;
+}
+/**
+ * When compiling the template, we first must remove all
+ * of pre-existing comments in the template, or else
+ * it messes up with how the *renderer* uses `Comments`
+ * to bind interpolations to the DOM.
+ */
+function _removeUserComments(template_content) {
+    const comments_walker = document.createTreeWalker(template_content, NodeFilter.SHOW_COMMENT);
     const user_comments = [];
     while (comments_walker.nextNode()) {
         user_comments.push(comments_walker.currentNode);
     }
     user_comments.forEach((comment) => comment.remove());
-    const text_walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+}
+/**
+ * For `Text` or `Element` interpolations, we can directly
+ * inject a `Comment` in place of the "mark" inserted before.
+ * The *renderer* will be able to target the node directly
+ * witout using a querySelector.
+ * @see {@link _parseHTML}
+ * @see {@link _textOrElementMark}
+ */
+function _insertTextOrElementComments(template_content) {
+    const text_walker = document.createTreeWalker(template_content, NodeFilter.SHOW_TEXT);
     const marked_texts = [];
     while (text_walker.nextNode()) {
         if (REGEX_MARK.test(text_walker.currentNode.nodeValue)) {
@@ -36,71 +130,18 @@ function compileTemplate(chunks) {
             if (index % 2 === 0) {
                 return mark ? [mark] : [];
             }
-            return [document.createComment(`${TEXT_OR_ELEMENT}::${mark}`)];
+            return [document.createComment(`${C.TEXT_OR_ELEMENT}::${mark}`)];
         }));
     });
-    template.content.prepend(...attribute_hints
-        .filter((hint) => template.content.querySelector(`[__i${hint.index}]`))
-        .map(({ type, name, index }) => {
-        return document.createComment(`${type}:${name}:${index}`);
-    }));
-    // console.log("COMPILED TEMPLATE:\n", template.innerHTML);
-    return template;
 }
-function _parseHTML(chunks) {
-    let html = "";
-    const attribute_hints = [];
-    chunks.forEach((part, index, array) => {
-        const has_loose_quote = part.startsWith('"') || part.startsWith("'");
-        if (index === array.length - 1) {
-            html += has_loose_quote ? part.slice(1) : part;
-            return;
-        }
-        const special_attribute = REGEX_SPECIAL_ATTR.exec(part);
-        // handle special attribute mark (including class attribute)
-        if (special_attribute) {
-            const hint = _getHintFromSpecialAttribute(special_attribute[0], index);
-            const selector = `__i${index}="${index}"`;
-            const replacement = part.replace(part.slice(special_attribute.index), selector);
-            html += has_loose_quote ? replacement.slice(1) : replacement;
-            attribute_hints.push(hint);
-            return;
-        }
-        // if no special attribute, this must be a text node or an element
-        html += part + textOrElementMark(index);
-    });
-    return { html, attribute_hints };
+/**
+ * Take the `attribute_hints` constructed before and
+ * transform all items into `Comment` nodes so that
+ * they can be injected on the component's template.
+ */
+function _convertAttributeHintsIntoComments(attribute_hints, template_content) {
+    return attribute_hints
+        .filter((hint) => template_content.querySelector(`[__i${hint.index}]`))
+        .map(({ type, name, index }) => document.createComment(`${type}:${name}:${index}`));
 }
-function _getHintFromSpecialAttribute(name, index) {
-    //class:any-css-class-name:=
-    if (name.startsWith("class:")) {
-        return {
-            type: CLASS_BOOL,
-            name: name.slice(6),
-            index,
-        };
-    }
-    // :disabled:=
-    if (name.startsWith(":")) {
-        return {
-            type: ATTR_BOOL,
-            name: name.slice(1),
-            index,
-        };
-    }
-    // any_json::=
-    if (name.endsWith(":")) {
-        return {
-            type: DATA,
-            name: name.slice(0, name.length - 1),
-            index,
-        };
-    }
-    // any-attribute-name:=
-    return {
-        type: ATTR_STD,
-        name: name,
-        index,
-    };
-}
-export { TEXT_OR_ELEMENT, ATTR_STD, ATTR_BOOL, CLASS_BOOL, DATA, compileTemplate };
+export { compileTemplate };

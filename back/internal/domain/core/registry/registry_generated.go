@@ -4113,6 +4113,33 @@ var SuperKinds = map[core.SuperKindType][]core.KindType{
 	core.Residential:   []core.KindType{core.ResidentialLowEnd, core.ResidentialMediumEnd, core.ResidentialHighEnd, core.ResidentialUltraHighEnd},
 }
 
+var Kinds = map[core.KindType]string{
+	core.Trees:                   "arbres & forêts",
+	core.Unconstructible:         "inconstructible",
+	core.WaterSystems:            "production d'eau",
+	core.PowerSystems:            "production d'électricité",
+	core.EducationSystems:        "éducation publique",
+	core.TransportSystems:        "transports",
+	core.HealthcareSystems:       "santé publique",
+	core.SafetySystems:           "sécurité publique",
+	core.ParksAndRecSystems:      "parcs et divertissements",
+	core.GarbageSystems:          "gestion des déchets",
+	core.Petrochemical:           "pétrochimie",
+	core.Metallurgy:              "métallurgie",
+	core.Construction:            "construction",
+	core.Textiles:                "textiles",
+	core.Agrofood:                "agroalimentaire",
+	core.Digital:                 "numérique",
+	core.CommercialB2B:           "commerce b2b",
+	core.CommercialB2CLowEnd:     "commerce b2c bas de gamme",
+	core.CommercialB2CMediumEnd:  "commerce b2c milieu de gamme",
+	core.CommercialB2CHighEnd:    "commerce b2c haut de gamme",
+	core.ResidentialLowEnd:       "résidentiel bas de gamme",
+	core.ResidentialMediumEnd:    "résidentiel milieu de gamme",
+	core.ResidentialHighEnd:      "résidentiel haut de gamme",
+	core.ResidentialUltraHighEnd: "résidentiel ultra-haut de gamme",
+}
+
 var SocialClasses = map[core.KindType]core.SocialClass{
 	core.ResidentialLowEnd: core.SocialClass{
 		MinJobLevel:                 0,

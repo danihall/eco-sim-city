@@ -1,5 +1,5 @@
 import type { InterpolationHint } from "./compile_template.js";
-import { DATA } from "./compile_template.js";
+import { DATA } from "./constants.js";
 
 /**
  * An interpolation that is a `function` is considered reactive.

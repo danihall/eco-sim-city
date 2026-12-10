@@ -1,9 +1,10 @@
 import { getCityID } from "utils";
+import { versions } from "./_cache-control.js";
 
 async function getAllOrdinances(): Promise<Ordinance[]> {
   const method = "GET";
   const headers = { "Content-Type": "application/json" };
-  const url = `/city/${getCityID()}/ordinances`;
+  const url = `/city/${getCityID()}/ordinances?v=${versions.ordinances}`;
 
   const response = await fetch(url, { method, headers });
 

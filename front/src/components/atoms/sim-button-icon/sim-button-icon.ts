@@ -8,29 +8,17 @@ declare module "components" {
   }
 }
 
-type SimButtonIconProps = {
-  disabled: (toggle: boolean) => boolean;
-};
-
-class SimButtonIcon extends UdonComponent<SimButtonIconProps> {
+class SimButtonIcon extends UdonComponent {
   static css = [css];
 
-  disabled = (toggle = false) => toggle;
+  declare icon: string;
 
   render() {
     return this.html /* html */ `
-      <button :disabled:=${this.disabled}>
-        <slot></slot>
+      <button>
+        <i>${this.icon}</i>
       </button>
       `;
-  }
-
-  async onMounted() {
-    this.addEventListener("click", this);
-  }
-
-  onClick() {
-    this.update.disabled(!this._disabled);
   }
 }
 

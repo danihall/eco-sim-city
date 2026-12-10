@@ -24,7 +24,6 @@ async function buildPathway(payload: BuildPathwayPayload): Promise<Tile[]> {
 
   if (
     !Array.isArray(updated_tiles) ||
-    first_tile.super_kind !== "PublicSystems" ||
     first_tile?.artifact?.name !== payload.artifact_name ||
     updated_tiles.length !== payload.coordinates.length ||
     first_tile.artifact.status !== "Step_3_DeliveredOperational"

@@ -18,3 +18,11 @@ SELECT EXISTS (
 -- name: GetCities :many
 SELECT id
 FROM mutable.cities;
+
+-- name: GetCityFromEmail :one
+SELECT
+    id, password
+FROM
+    mutable.cities
+WHERE
+    email = @email;
