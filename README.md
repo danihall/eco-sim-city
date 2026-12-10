@@ -33,7 +33,7 @@ I wrote the algorithms that drive these "game-loops" with some randomness inject
 
 
 ### all files in this repo are mirrored from SourceHut and might not be up-to-date.
-### last update to Github: 25 November, 2026.
+### last update to Github: 10 December, 2026.
 - back: https://git.sr.ht/~danihall/foss-eco-simcity-hex-back
 - front: https://git.sr.ht/~danihall/foss-eco-simcity-hex-front
 - tracker: https://todo.sr.ht/~danihall/foss-eco-simcity-hex-tracker
