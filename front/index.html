@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <title>foss-eco-simcity-hex-front</title>
+        <title>eco-simcity</title>
         <link rel="icon" href="data:," />
         <link
             crossorigin
@@ -24,25 +24,19 @@
             rel="preload"
             as="font"
             type="font/woff2"
-            href="./public/dist/assets/SourceSerif4-Light.woff2"
+            href="./public/dist/assets/Newsreader_24pt-Light.woff2"
             crossorigin
         />
         <link
             rel="preload"
             as="font"
             type="font/woff2"
-            href="./public/dist/assets/SourceSerif4-Regular.woff2"
-            crossorigin
-        />
-        <link
-            rel="preload"
-            as="font"
-            type="font/woff2"
-            href="./public/dist/assets/SourceSerif4-Medium.woff2"
+            href="./public/dist/assets/Newsreader_24pt-Regular.woff2"
             crossorigin
         />
         <link rel="stylesheet" href="public/dist/styles.css" />
         <link rel="stylesheet" href="public/dist/fonts.css" />
+        <link rel="stylesheet" href="public/dist/pages/index/index.css" />
         <script type="importmap">
             {
                 "imports": {
@@ -56,40 +50,80 @@
             }
         </script>
         <script type="module" src="./public/dist/components/_index.js"></script>
-        <script type="module" src="./public/dist/main.js"></script>
+        <script type="module" src="./public/dist/pages/index/_index.js"></script>
     </head>
 
     <body>
-        <sim-input-text></sim-input-text>
-        <!--<sim-session-connect></sim-session-connect>
-        <main>
-            <sim-city>
-                <sim-canvas id="grid"></sim-canvas>
-                <sim-canvas id="artifacts"></sim-canvas>
-                <sim-canvas id="zones"></sim-canvas>
-                <sim-canvas id="heatmap"></sim-canvas>
-                <sim-canvas id="ui"></sim-canvas>
-            </sim-city>
+        <aside>
+            <ul class="text-light">
+                <li>
+                    <a href="https://github.com/danihall/eco-sim-city">GitHub</a>
+                </li>
+                <li>
+                    <a href="https://git.sr.ht/~danihall/foss-eco-simcity-hex-back">
+                        Sourcehut back-end
+                    </a>
+                </li>
+                <li>
+                    <a href="https://git.sr.ht/~danihall/foss-eco-simcity-hex-front">
+                        Sourcehut front-end
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/daniel-halle/">Linkedin</a>
+                </li>
+            </ul>
+        </aside>
 
-            <aside>
-                <sim-menu id="sim_menu"></sim-menu>
-            </aside>
+        <main>
+            <h1 class="title-regular--large">Bienvenue!</h1>
+
+            <section class="text-regular--large">
+                <p>
+                    Sim-Ville est un jeu de gestion de ville <strong>inspiré de sim-city</strong>.
+                    Il est jouable dans le navigateur, <strong>gratuitement</strong>, et met
+                    l'accent sur les problèmatiques <strong>environnementales</strong> et
+                    <strong>sociales</strong>.
+                </p>
+                <p>
+                    Construisez des <strong>services publics</strong>, attirez des
+                    <strong>résidents</strong>, des <strong>industries et commerces</strong>, prenez
+                    des <strong>arrêtés municipaux</strong>, gérez soigneusement votre
+                    <strong>budget</strong>, et essayez de bâtir une ville
+                    <strong>soutenable</strong> dans laquelle les citoyens sont heureux.
+                </p>
+                <p>
+                    Voilà les tâches qui vous incombent. Vous pouvez construire une ville
+                    "high-tech", ou à l'avant-garde de l'écologie et de la sobriété, ou une ville
+                    industrielle massive. Vous serez confronté à de multiples dilemnes concernant le
+                    dérèglement climatique et les injustices sociales.
+                </p>
+                <p>Vous êtes maire et vous décidez.</p>
+            </section>
+
+            <section>
+                <sim-create-or-play></sim-create-or-play>
+                <sim-dialog id="create-account">
+                    <sim-create-city-form slot="static"></sim-create-city-form>
+                </sim-dialog>
+            </section>
         </main>
 
-
-        <footer>
-            <div class="text-light">todo: sim-footer</div>
-            <div class="text-regular">todo: sim-newsfeed</div>
+        <footer class="text-light">
+            <p>Sim-Ville est un projet personnel <strong>open-source</strong>.</p>
+            <p>
+                Le <strong>front-end</strong> ne contient pas de dépendances, à part le compilateur
+                <strong>Typescript</strong>
+                utilisé en standalone.
+            </p>
+            <p>
+                Tout est codé <i>from scratch</i>, y compris mon propre système de templating
+                amélioré autour des <i>Web Components</i>.
+            </p>
+            <p>
+                Le <strong>back-end</strong> est codé en <strong>Go</strong>, avec une base de
+                données <strong>PostgreSQL</strong>.
+            </p>
         </footer>
-
-        <sim-dialog id="generic"></sim-dialog>
-
-        <sim-build-pathway></sim-build-pathway>
-        <sim-build-artifact></sim-build-artifact>
-        <sim-update-zone></sim-update-zone>
-        <sim-revert-zone></sim-revert-zone>
-        <sim-get-city-traffic></sim-get-city-traffic>
-        <sim-destroy-artifact></sim-destroy-artifact>
-        <sim-manage-budget></sim-manage-budget>-->
     </body>
 </html>

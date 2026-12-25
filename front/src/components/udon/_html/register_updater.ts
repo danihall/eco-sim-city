@@ -1,5 +1,11 @@
 const updates_tick = new Set<(...args: any[]) => any>();
 
+/**
+ * This function returns a callback which will be bound to a `Node` of the compiled template.
+ * Each time the callback is called via `component.update(callback_name)`,
+ * it will be executed directly on the DOM.
+ * With a simple Set, a mechanism is provided to ensure no circular updates can happen.
+ */
 function registerUpdater(callback: (...params: any[]) => void) {
   const updater = (...params: any[]) => {
     if (updates_tick.has(updater)) {

@@ -143,7 +143,7 @@ func (s *Simulation) runGameLoop(
 
 	// WIP this interval is for testing purpose
 	game_loop_interval := time.Second * 8
-	// game_loop_interval := (time.Hour * 24 * 7) / time.Duration(len(game_loop.Chunks))
+	// game_loop_interval := (time.Hour * 24 * 5) / time.Duration(len(game_loop.Chunks))
 	ticker := time.NewTicker(game_loop_interval)
 	defer ticker.Stop()
 

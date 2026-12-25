@@ -22,7 +22,7 @@ class SimDialog extends UdonComponent {
     #previous_height;
     static_content = (html = null) => html;
     dynamic_content = (html = null) => html;
-    styles = (style_props = null) => Object.entries(style_props ?? {})
+    styles = (style_props = this.options) => Object.entries(style_props ?? {})
         .map(([key, value]) => `${dashify(key)}:${value}`)
         .join(";");
     async onMounted() {
@@ -30,6 +30,18 @@ class SimDialog extends UdonComponent {
         this.#dialog.addEventListener("close", this);
         this.#dialog.addEventListener("click", this);
         this.shadowRoot.addEventListener("slotchange", this);
+    }
+    onClose() {
+        this.update.dynamic_content(null);
+        if (!this.options) {
+            this.update.styles(null);
+        }
+        this.channel.publish("dialog-closed", this);
+    }
+    onClick(event) {
+        if (event.composedPath()[0] === this.#dialog && this.#dialog.open) {
+            this.#dialog.close();
+        }
     }
     onSlotchange(event) {
         const slot = event.target;
@@ -39,17 +51,13 @@ class SimDialog extends UdonComponent {
         if (slot.assignedElements().length) {
             const content_container = this.#dialog.querySelector("div");
             const new_height = content_container.getBoundingClientRect().height;
-            // if (!new_height) {
-            //   return requestAnimationFrame(() => {
-            //     this.#previous_height = content_container.getBoundingClientRect().height;
-            //   });
-            // }
             if (this.#dialog.open) {
-                content_container.getAnimations().forEach(_cancelAnimation);
-                content_container.animate([{ height: `${this.#previous_height ?? 0}px` }, { height: `${new_height}px` }], {
-                    duration: 140,
-                    easing: "ease-out",
-                });
+                if (this.#previous_height && this.#previous_height !== new_height) {
+                    content_container.animate([{ height: `${this.#previous_height}px` }, { height: `${new_height}px` }], {
+                        duration: 140,
+                        easing: "ease-out",
+                    });
+                }
                 this.#previous_height = new_height;
             }
         }
@@ -73,29 +81,21 @@ class SimDialog extends UdonComponent {
     hide() {
         this.#dialog.close();
     }
-    onClose() {
-        this.update.dynamic_content(null);
-        this.update.styles(null);
-    }
-    onClick(event) {
-        if (event.composedPath()[0] === this.#dialog && this.#dialog.open) {
-            this.hide();
-        }
-    }
+    /**
+     * Unused for now, oh well.
+     */
     clear() {
         this.update.static_content(null);
         this.update.dynamic_content(null);
         this.update.styles(null);
     }
     onBeforeUnmount() {
+        this.channel.publish("dialog-closed", this);
         this.#dialog.removeEventListener("close", this);
         this.#dialog.removeEventListener("click", this);
         this.shadowRoot.removeEventListener("slotchange", this);
         this.removeEventListener("keydown", this);
     }
-}
-function _cancelAnimation(animation) {
-    animation.cancel();
 }
 window.customElements.define("sim-dialog", SimDialog);
 export { SimDialog };

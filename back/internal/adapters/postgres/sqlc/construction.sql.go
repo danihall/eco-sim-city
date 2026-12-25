@@ -544,6 +544,7 @@ RETURNING
     _tile.r,
     _tile.anchor_q,
     _tile.anchor_r,
+    _tile.super_kind_id,
     _tile.artifact_id,
     _tile.artifact_status
 `
@@ -562,6 +563,7 @@ type VacateMultipleArtifactsRow struct {
 	R              int16               `db:"r"`
 	AnchorQ        int16               `db:"anchor_q"`
 	AnchorR        int16               `db:"anchor_r"`
+	SuperKindID    core.SuperKindType  `db:"super_kind_id"`
 	ArtifactID     core.ArtifactType   `db:"artifact_id"`
 	ArtifactStatus core.ArtifactStatus `db:"artifact_status"`
 }
@@ -587,6 +589,7 @@ func (q *Queries) VacateMultipleArtifacts(ctx context.Context, arg VacateMultipl
 			&i.R,
 			&i.AnchorQ,
 			&i.AnchorR,
+			&i.SuperKindID,
 			&i.ArtifactID,
 			&i.ArtifactStatus,
 		); err != nil {

@@ -1,0 +1,33 @@
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 12px;
+
+    & > button {
+        appearance: none;
+        display: block;
+        border-radius: var(--border-radius-large);
+        border: var(--border-1);
+        border-color: var(--grey-strong);
+        padding-block: var(--padding-y-medium);
+        padding-inline: var(--padding-x-medium);
+        white-space: nowrap;
+        color: var(--pure-black-dimmed);
+        font-weight: bold;
+        background-color: var(--yellow);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--pure-white);
+        }
+    }
+
+    & > a {
+        color: var(--black-dimmed);
+
+        &:visited {
+            color: var(--black-dimmed);
+        }
+    }
+}

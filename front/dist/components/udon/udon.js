@@ -48,7 +48,7 @@ class BaseComponentClass extends HTMLElement {
      * components have the ability to re-render a dynamic part of their template,
      * by accessing this field and call the function bound to that part.
      * ```
-     * class MyComponent extends BaseComponent {
+     * class MyComponent extends UdonComponent {
      *  name = (param = "bob") => param;
      *
      *  render() {
@@ -72,7 +72,7 @@ class BaseComponentClass extends HTMLElement {
             const constructor = this.constructor;
             if (!constructor.useShadowDOM) {
                 const current_css = this.getRootNode().adoptedStyleSheets;
-                constructor.css.forEach((stylesheet) => {
+                (constructor.css ?? []).forEach((stylesheet) => {
                     if (!current_css.includes(stylesheet)) {
                         this.getRootNode().adoptedStyleSheets.push(stylesheet);
                     }
@@ -145,6 +145,9 @@ class BaseComponentClass extends HTMLElement {
      */
     get isReady() {
         return this.#is_ready.promise;
+    }
+    get key() {
+        return this.id ? `${this.localName}#${this.id}` : this.localName;
     }
 }
 const UdonComponent = BaseComponentClass;

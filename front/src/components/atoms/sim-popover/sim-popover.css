@@ -22,8 +22,9 @@ sim-popover {
         }
 
         & > p {
-            padding: var(--padding-y-small) var(--padding-x-small)
-                calc(var(--padding-y-small) + 4px) var(--padding-x-small);
+            padding: var(--padding-y-medium) var(--padding-x-medium) var(--padding-y-medium)
+                var(--padding-x-medium);
+            text-align: left;
         }
     }
 }

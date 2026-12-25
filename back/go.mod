@@ -1,6 +1,6 @@
 module git.sr.ht/~danihall/foss-eco-simcity-hex-back
 
-go 1.27.1
+go 1.27.5
 
 require (
 	github.com/gorilla/sessions v1.4.0

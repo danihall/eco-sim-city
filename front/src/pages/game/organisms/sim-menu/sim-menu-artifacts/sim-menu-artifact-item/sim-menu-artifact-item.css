@@ -1,0 +1,36 @@
+sim-menu-artifact-item {
+    & > figure {
+        text-align: center;
+        padding-block: var(--padding-y-small);
+        padding-inline: var(--padding-x-small);
+
+        & > figcaption {
+            margin-top: var(--vertical-rythm-very-small);
+            text-align: center;
+            color: var(--black);
+
+            & > button {
+                appearance: none;
+                margin-top: -3px;
+                margin-left: 4px;
+                width: 22px;
+                height: 22px;
+                font-size: 0.8rem;
+                font-style: normal;
+                text-align: center;
+                color: var(--grey-very-strong);
+                border-radius: 50%;
+                border: var(--border-1);
+                border-color: var(--grey-dimmed);
+                background-color: transparent;
+                box-shadow: var(--shadow-3);
+                cursor: help;
+
+                &:has(+ sim-popover:state(opened)) {
+                    margin-top: 0;
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+}

@@ -16,8 +16,10 @@
       "utils": ["./src/utils/_index.js"],
       "main": ["./src/main.js"],
       "components": ["./src/components/_index.js"],
+      "game": ["./src/pages/game/_index.js"],
       "api": ["./src/api/_index.js"],
     },
   },
-  "include": ["src/**/*", "global.d.ts", "css.d.ts" ,"src/main.ts"],
+  "exclude": ["dist/**/*", "scripts/**/*"],
+  "include": ["src/**/*", "global.d.ts", "css.d.ts"]
 }

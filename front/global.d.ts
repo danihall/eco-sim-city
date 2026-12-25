@@ -7,12 +7,10 @@ declare global {
     city_id: number;
   };
 
-  type gameLoop = "artifacts_placing_loop" | "artifacts_completion_loop";
-
-  type SSEPayload = {
-    game_loop_name: gameLoop;
-    body: any;
-  };
+  type SSEPayload =
+    | { game_loop_name: "artifacts_placing_loop"; body: ArtifactFromSSE[] }
+    | { game_loop_name: "artifacts_completion_loop"; body: Tile[] }
+    | { game_loop_name: "artifacts_abandonment_loop"; body: Tile[] };
 
   type Coordinates = {
     q: number;
@@ -24,16 +22,37 @@ declare global {
     y: number;
   };
 
+  type ActionableZone = {
+    name: SuperKindName;
+    label: string;
+  };
+
   type ArtifactInstance = {
     label: string;
     name: ArtifactName;
     status: TileStatusName;
   };
 
+  type ArtifactDescription = Omit<ArtifactInstance, "status"> & { description: string };
+
+  type ConstructibleArtifacts = {
+    kind_name: KindName;
+    kind_label: string;
+    artifacts: ArtifactDescription[];
+  };
+
   type Tile = {
     artifact: ArtifactInstance;
     position: Coordinates;
     anchor: Coordinates;
+    super_kind: SuperKindName;
+  };
+
+  type ArtifactFromSSE = {
+    artifact: ArtifactInstance;
+    anchors: Coordinates[];
+    coordinates: Coordinates[];
+    kind: KindName;
     super_kind: SuperKindName;
   };
 

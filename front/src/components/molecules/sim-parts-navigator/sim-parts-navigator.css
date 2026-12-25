@@ -8,6 +8,7 @@
     box-shadow: var(--shadow-2);
     translate: 1px 0;
 
+    /* TODO use "is-uneven" class to polish appearance */
     & > ul {
         display: grid;
         width: calc(

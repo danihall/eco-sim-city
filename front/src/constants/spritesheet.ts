@@ -43,7 +43,7 @@ const SPRITESHEET = {
     Rail: { x: 0, y: 832, width: 16, height: 16 },
     SubwayStation: { x: 0, y: 848, width: 16, height: 16 },
     BusStop: { x: 0, y: 864, width: 16, height: 16 },
-    TrainStation: { x: 0, y: 880, width: 16, height: 16 },
+    TrainStation: { x: 0, y: 880, width: 32, height: 16 },
     PedestrianBicycleWay: { x: 0, y: 896, width: 16, height: 16 },
     // public systems
     Nursery: { x: 0, y: 912, width: 16, height: 16 },

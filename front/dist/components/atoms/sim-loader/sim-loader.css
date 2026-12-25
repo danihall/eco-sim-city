@@ -1,0 +1,53 @@
+:host {
+    display: flex;
+    position: fixed;
+    inset: 32px 40px 32px 40px;
+    align-items: center;
+    justify-content: center;
+    background-image: radial-gradient(var(--gradient-blue-light), var(--gradient-blue));
+    z-index: 100;
+
+    & > div {
+        margin-top: calc(var(--vertical-rythm-medium) * -3);
+
+        & > label {
+            display: block;
+            text-align: center;
+            color: var(--pure-white);
+        }
+
+        & > progress {
+            appearance: none;
+            display: block;
+            border: var(--border-2);
+            overflow: clip;
+            border-radius: var(--border-radius-large);
+            height: 12px;
+            width: 200px;
+            margin-top: var(--vertical-rythm-smaller);
+            accent-color: var(--yellow);
+        }
+
+        &.is-done {
+            & > label {
+                animation: fadeIn;
+                animation-duration: 300ms;
+                animation-fill-mode: forwards;
+                animation-timing-function: ease-in;
+            }
+            & > progress {
+                animation: fadeIn;
+                animation-duration: 600ms;
+                animation-fill-mode: forwards;
+                animation-timing-function: ease-in;
+                animation-delay: 200ms;
+            }
+        }
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 0;
+    }
+}

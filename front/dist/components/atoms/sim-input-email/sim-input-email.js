@@ -1,0 +1,21 @@
+import { UdonComponent } from "components";
+import css_input_email from "./sim-input-email.css" with { type: "css" };
+import css_fonts from "../../../fonts.css" with { type: "css" };
+class SimInputEmail extends UdonComponent {
+    static css = [css_input_email, css_fonts];
+    static useShadowDOM = false;
+    render() {
+        return this.html /* html */ `
+      <label class="title-regular--small" for:=${this.name}>Email</label>
+      <input
+        type="email"
+        class="title-regular--small"
+        placeholder="mariecurie@mail.com"
+        id:=${this.name}
+        name:=${this.name}
+        :required:=${Boolean(this.required)}
+      />`;
+    }
+}
+window.customElements.define("sim-input-email", SimInputEmail);
+export { SimInputEmail };

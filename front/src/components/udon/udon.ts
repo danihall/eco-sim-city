@@ -89,7 +89,7 @@ class BaseComponentClass<R extends ReactiveFields = {}> extends HTMLElement {
    * components have the ability to re-render a dynamic part of their template,
    * by accessing this field and call the function bound to that part.
    * ```
-   * class MyComponent extends BaseComponent {
+   * class MyComponent extends UdonComponent {
    *  name = (param = "bob") => param;
    *
    *  render() {
@@ -117,7 +117,7 @@ class BaseComponentClass<R extends ReactiveFields = {}> extends HTMLElement {
       if (!constructor.useShadowDOM) {
         const current_css = (this.getRootNode() as ShadowRoot).adoptedStyleSheets;
 
-        constructor.css.forEach((stylesheet) => {
+        (constructor.css ?? []).forEach((stylesheet) => {
           if (!current_css.includes(stylesheet)) {
             (this.getRootNode() as ShadowRoot).adoptedStyleSheets.push(stylesheet);
           }
@@ -197,8 +197,12 @@ class BaseComponentClass<R extends ReactiveFields = {}> extends HTMLElement {
    * Can be used to await for a another component resolution.\
    * @see {@link connectedCallback}
    */
-  get isReady() {
+  get isReady(): Readonly<Promise<void>> {
     return this.#is_ready.promise;
+  }
+
+  get key(): Readonly<string> {
+    return this.id ? `${this.localName}#${this.id}` : this.localName;
   }
 }
 

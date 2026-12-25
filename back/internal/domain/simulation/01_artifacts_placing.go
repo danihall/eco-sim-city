@@ -117,7 +117,7 @@ func (a *ArtifactsPlacingLoop) Tick(
 				target_tiles := tiles_buffer[:len(coordinates)]
 				for k := range coordinates {
 					tile, ok := tiles_set[coordinates[k]]
-					if !ok {
+					if !ok || tile.SuperKind != candidate_relations.SuperKind {
 						continue candidates_loop
 					}
 					target_tiles[k] = tile

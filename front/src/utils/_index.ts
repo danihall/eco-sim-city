@@ -11,4 +11,11 @@ export {
 export { dashify } from "./dashify.js";
 export { delay } from "./delay.js";
 export { hasFreeSize } from "./has_free_size.js";
-export { setCityID, getCityID } from "./city_id.js";
+export {
+  alphabeticSuperKidName,
+  alphabeticOrdinanceName,
+  alphabeticKindName,
+  ordinalKindID,
+  ordinalArtifactId,
+} from "./intl_compare.js";
+export { setCityID, getCityID, removeCityID } from "./city_id.js";

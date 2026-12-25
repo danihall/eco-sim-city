@@ -4106,6 +4106,13 @@ var ArtifactsRelations = map[core.ArtifactType]core.ArtifactRelation{
 	},
 }
 
+var SuperKindsLabels = map[core.SuperKindType]string{
+	core.Natural:       "nature",
+	core.PublicSystems: "services publics",
+	core.Industrial:    "industries et commerces",
+	core.Residential:   "résidences",
+}
+
 var SuperKinds = map[core.SuperKindType][]core.KindType{
 	core.Natural:       []core.KindType{core.Trees, core.Unconstructible},
 	core.PublicSystems: []core.KindType{core.WaterSystems, core.PowerSystems, core.EducationSystems, core.TransportSystems, core.HealthcareSystems, core.SafetySystems, core.ParksAndRecSystems, core.GarbageSystems},

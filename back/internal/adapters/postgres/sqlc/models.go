@@ -78,12 +78,13 @@ type MutableCitiesStateHistory struct {
 }
 
 type MutableCity struct {
-	ID        int32     `db:"id"`
-	Email     string    `db:"email"`
-	Password  string    `db:"password"`
-	Name      string    `db:"name"`
-	MayorName string    `db:"mayor_name"`
-	CreatedAt time.Time `db:"created_at"`
+	ID        int32       `db:"id"`
+	Uuid      pgtype.UUID `db:"uuid"`
+	Email     string      `db:"email"`
+	Password  string      `db:"password"`
+	Name      string      `db:"name"`
+	MayorName string      `db:"mayor_name"`
+	CreatedAt time.Time   `db:"created_at"`
 }
 
 type MutableEmployment struct {

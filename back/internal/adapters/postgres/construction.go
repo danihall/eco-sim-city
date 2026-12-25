@@ -361,6 +361,7 @@ func (s *Store) AbandonArtifacts(
 	for index := range response {
 		tile := &response[index]
 		abandoned_tiles[index] = core.Tile{
+			SuperKind: tile.SuperKindID,
 			Artifact: core.ArtifactInstance{
 				Name:   tile.ArtifactID,
 				Status: tile.ArtifactStatus,

@@ -28,8 +28,8 @@ function pixelToHex(world_x, world_y) {
     return { q, r, ok };
 }
 function getPositionFromPointer(event, camera) {
-    const x = event.clientX / camera.zoom + camera.x;
-    const y = event.clientY / camera.zoom + camera.y;
+    const x = event.offsetX / camera.zoom + camera.x;
+    const y = event.offsetY / camera.zoom + camera.y;
     return pixelToHex(x, y);
 }
 function computeDistance(origin, destination) {

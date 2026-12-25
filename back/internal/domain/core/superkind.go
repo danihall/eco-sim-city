@@ -19,7 +19,7 @@ const (
 // Industrial and Residential SuperKind's artifacts should not be built directly by a user,
 // they should be placed by the simulation.
 type SuperKind struct {
-	Name  SuperKindType
-	Label string
+	Name  SuperKindType `json:"name"`
+	Label string        `json:"label"`
 	Kinds []Kind
 }

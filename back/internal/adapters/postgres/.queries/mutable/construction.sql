@@ -137,6 +137,7 @@ RETURNING
     _tile.r,
     _tile.anchor_q,
     _tile.anchor_r,
+    _tile.super_kind_id,
     _tile.artifact_id,
     _tile.artifact_status;
 

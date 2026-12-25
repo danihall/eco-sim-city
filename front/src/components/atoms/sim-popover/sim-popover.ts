@@ -9,7 +9,7 @@ declare module "components" {
 }
 
 type SimPopoverOptions = {
-  name: string;
+  target: string;
   text: string;
   mode?: "click" | "hover";
   positionArea?: string;
@@ -33,7 +33,7 @@ class SimPopover extends UdonComponent {
       : "";
 
     return this.html /* html */ `
-        <div popover id:=${this.options.name + "pop"} style:=${css_position}>
+        <div popover id:=${this.options.target} style:=${css_position}>
             <p class="text-regular--small">${this.options.text}</p>
         </div>
       `;
@@ -44,7 +44,7 @@ class SimPopover extends UdonComponent {
 
     if (this.options.mode === "hover") {
       this.#invoker = (this.getRootNode() as ShadowRoot).querySelector(
-        `[popovertarget="${this.options.name + "pop"}"]`,
+        `[popovertarget="${this.options.target}"]`,
       );
 
       this.#invoker?.addEventListener("mouseenter", this);

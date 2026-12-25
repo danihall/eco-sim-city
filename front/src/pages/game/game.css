@@ -1,0 +1,46 @@
+html {
+    background-color: var(--black);
+}
+
+body {
+    --gradient-blue-light: #6e88cf;
+    --gradient-blue: #344d66;
+
+    padding-block: 32px;
+    padding-inline: 40px;
+    background-clip: content-box;
+    background-image: radial-gradient(var(--gradient-blue-light), var(--gradient-blue));
+
+    & > main {
+        --footer-height: 144px;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        opacity: 0;
+
+        & > sim-city {
+            height: calc(100vh - (32px * 2) - var(--footer-height));
+        }
+
+        & > footer {
+            height: var(--footer-height);
+            grid-column-start: span 2;
+            background-color: var(--black);
+        }
+    }
+
+    &.has-game-ready {
+        & > main {
+            animation: fadeOut;
+            animation-duration: 600ms;
+            animation-fill-mode: forwards;
+            animation-timing-function: ease-out;
+        }
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 1;
+    }
+}

@@ -1,14 +1,18 @@
 const callback_already_exists = (callback_name: string, component: any) =>
   `"${callback_name}" callback already exists in ${component.constructor.name}.
   Previous one will be overriden.`;
+
 const incorrect_slot_usage = (
   component: any,
 ) => `Interpolation in ${component.constructor.name} placed in a "slot" must be a DocumentFragment || DocumentFragment[].
 Each DocumentFragment must start with a HTMLElement. Also,  must use a shadowDOM for slots to work.`;
+
 const unknown_interpolation = (type: string, component: any) =>
   `Unknown interpolation type: ${type} in ${component.constructor.name}`;
+
 const target_element_not_found = (callback_name: string, component: any) =>
   `Target element not found to put ${callback_name} in ${component.constructor.name}.`;
+
 const func_in_data_prop = (
   func_name: string,
   prop_name: string,

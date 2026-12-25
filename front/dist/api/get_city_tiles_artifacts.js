@@ -1,8 +1,12 @@
 import { getCityID } from "utils";
 async function getAllTiles() {
+    const city_id = getCityID();
+    if (!city_id) {
+        throw new Error(`no city_id found`);
+    }
     const method = "GET";
     const headers = { "Content-Type": "application/octet-stream" };
-    const url = `/city/${getCityID()}/all-tiles`;
+    const url = `/city/${city_id}/all-tiles`;
     const response = await fetch(url, { method, headers });
     if (!response.ok) {
         const reason = await response.text();

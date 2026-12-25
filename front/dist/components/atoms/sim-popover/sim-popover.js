@@ -14,7 +14,7 @@ class SimPopover extends UdonComponent {
             ? `--position-area:${this.options.positionArea}`
             : "";
         return this.html /* html */ `
-        <div popover id:=${this.options.name + "pop"} style:=${css_position}>
+        <div popover id:=${this.options.target} style:=${css_position}>
             <p class="text-regular--small">${this.options.text}</p>
         </div>
       `;
@@ -22,7 +22,7 @@ class SimPopover extends UdonComponent {
     async onMounted() {
         this.#setOpenedState(false);
         if (this.options.mode === "hover") {
-            this.#invoker = this.getRootNode().querySelector(`[popovertarget="${this.options.name + "pop"}"]`);
+            this.#invoker = this.getRootNode().querySelector(`[popovertarget="${this.options.target}"]`);
             this.#invoker?.addEventListener("mouseenter", this);
             this.#invoker?.addEventListener("mouseleave", this);
         }

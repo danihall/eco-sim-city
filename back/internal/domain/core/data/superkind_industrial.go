@@ -9,7 +9,7 @@ import (
 // SeedSuperKindIndustrial is the authoritative data for Industrial artifacts. Update with caution.
 var SeedSuperKindIndustrial = core.SuperKind{
 	Name:  core.Industrial,
-	Label: "industries",
+	Label: "industries et commerces",
 	Kinds: []core.Kind{
 		makeKindPetrochemical(),
 		makeKindMetallurgy(),

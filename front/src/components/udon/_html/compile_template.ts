@@ -35,17 +35,17 @@ function compileTemplate(chunks: TemplateStringsArray): HTMLTemplateElement {
 
 /**
  * - Inserts markers for text or element.
- * - Inserts css selectors to HTML tags so that they can be querySelector-ed.
+ * - Inserts attributes (`TargetSelector`) to HTML tags so that they can be querySelector-ed.
  * - Populate an array of hints related to those HTML tags
  * to be injected later in the template.
  *
- * NOTE this will bug if using `<table>`.
+ * NOTE Claude AI says "this will bug if using `<table>`", to investigate.
  */
 function _parseHTML(chunks: TemplateStringsArray) {
   let html = "";
   const attribute_hints: InterpolationHint[] = [];
 
-  chunks.forEach((part: string, index: number, array: readonly string[]) => {
+  chunks.forEach((part, index, array) => {
     const has_loose_quote = part.startsWith('"') || part.startsWith("'");
 
     if (index === array.length - 1) {
@@ -84,7 +84,8 @@ function _getHintFromSpecialAttribute(
   name: string,
   index: number,
 ): InterpolationHint {
-  //class:any-css-class-name:=
+  // class:any-css-class:=${interpolation}
+  // for the *renderer*, it will result in a `classList.toggle("any-css-class", interpolation)`
   if (name.startsWith("class:")) {
     return {
       type: C.CLASS_BOOL,
@@ -92,7 +93,8 @@ function _getHintFromSpecialAttribute(
       index,
     };
   }
-  // :disabled:=
+  // :disabled:=${interpolation}
+  // for the *renderer*, it will result in a `element.toggleAttribute("disabled", interpolation)`
   if (name.startsWith(":")) {
     return {
       type: C.ATTR_BOOL,
@@ -100,7 +102,8 @@ function _getHintFromSpecialAttribute(
       index,
     };
   }
-  // any_json::=
+  // any_except_function::=${interpolation}
+  // for the *renderer*, it will result in a `component_instance["any_except_function"] = interpolation`
   if (name.endsWith(":")) {
     return {
       type: C.DATA,
@@ -109,7 +112,8 @@ function _getHintFromSpecialAttribute(
     };
   }
 
-  // any-attribute-name:=
+  // any-attribute-name:=${interpolation}
+  // for the *renderer*, it will result in a `element.setAttribute("any-attribute-name", interpolation)`
   return {
     type: C.ATTR_STD,
     name: name,
@@ -118,8 +122,8 @@ function _getHintFromSpecialAttribute(
 }
 
 /**
- * Use a unicode character to "mark" `Text` or `Element`
- * interpolations detected in the template's component.
+ * Use a unicode character to "mark" `Text` or `Element` interpolations
+ * detected in the template's component.
  * @see {@link _parseHTML}
  */
 function _textOrElementMark(index: number) {
@@ -127,10 +131,8 @@ function _textOrElementMark(index: number) {
 }
 
 /**
- * When compiling the template, we first must remove all
- * of pre-existing comments in the template, or else
- * it messes up with how the *renderer* uses `Comments`
- * to bind interpolations to the DOM.
+ * When compiling the template, we first must remove all of pre-existing comments in the template,
+ * or else it messes up with how the *renderer* uses `Comments` to bind interpolations to the DOM.
  */
 function _removeUserComments(template_content: DocumentFragment) {
   const comments_walker = document.createTreeWalker(template_content, NodeFilter.SHOW_COMMENT);
@@ -144,10 +146,8 @@ function _removeUserComments(template_content: DocumentFragment) {
 }
 
 /**
- * For `Text` or `Element` interpolations, we can directly
- * inject a `Comment` in place of the "mark" inserted before.
- * The *renderer* will be able to target the node directly
- * witout using a querySelector.
+ * For `Text|Element` interpolations, inject a `Comment` in place of the "mark" inserted before.
+ * The *renderer* will be able to target the node directly witout using a querySelector.
  * @see {@link _parseHTML}
  * @see {@link _textOrElementMark}
  */
@@ -176,9 +176,8 @@ function _insertTextOrElementComments(template_content: DocumentFragment) {
 }
 
 /**
- * Take the `attribute_hints` constructed before and
- * transform all items into `Comment` nodes so that
- * they can be injected on the component's template.
+ * Take the `attribute_hints` constructed before and transform all items into `Comment` nodes
+ * so that they can be injected on the component's template.
  */
 function _convertAttributeHintsIntoComments(
   attribute_hints: InterpolationHint[],

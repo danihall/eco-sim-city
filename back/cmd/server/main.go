@@ -4,10 +4,12 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"mime"
 	"net/http"
 	"os"
 
 	"git.sr.ht/~danihall/foss-eco-simcity-hex-back/internal/adapters/http/handlers"
+	"git.sr.ht/~danihall/foss-eco-simcity-hex-back/internal/adapters/http/middlewares"
 	"git.sr.ht/~danihall/foss-eco-simcity-hex-back/internal/adapters/postgres"
 	"git.sr.ht/~danihall/foss-eco-simcity-hex-back/internal/app"
 	gsessions "github.com/gorilla/sessions"
@@ -20,17 +22,18 @@ func main() {
 	slog_handler := slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelError})
 	slog.SetDefault(slog.New(slog_handler))
 
+	mime.AddExtensionType(".js", "application/javascript")
+
 	ctx := context.Background()
 
 	db_params := fmt.Sprintf(
-		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable pool_max_conns=48 pool_min_conns=10",
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable pool_max_conns=40 pool_min_conns=10",
 		os.Getenv("DB_HOST"),
 		os.Getenv("DB_PORT"),
 		os.Getenv("DB_USER"),
 		os.Getenv("DB_PASSWORD"),
 		os.Getenv("DB_NAME"),
 	)
-	app_port := fmt.Sprintf(":%s", os.Getenv("APP_PORT"))
 
 	pool, err := pgxpool.New(ctx, db_params)
 	if err != nil {
@@ -64,13 +67,55 @@ func main() {
 		SameSite: http.SameSiteLaxMode,
 	}
 
+	auth := middlewares.Auth(sessions_store)
+
+	slog.Info("created & populated tables")
+
 	app := app.Boot(store)
+	err = app.StartAllCitiesSimulation(ctx)
+	if err != nil {
+		panic(err)
+	}
 
 	mux := http.NewServeMux()
-	mux.Handle("POST /city", handlers.CreateFullCity(app, sessions_store))
-	mux.Handle("DELETE /city/{id}", handlers.DeleteCity(app, sessions_store))
 
-	err = http.ListenAndServe(app_port, mux)
+	// static routes and assets
+	mux.Handle("GET /", handlers.PageIndex())
+	mux.Handle("GET /game", handlers.PageGame())
+	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets/"))))
+	mux.Handle("GET /public/", http.StripPrefix("/public/", http.FileServer(http.Dir("./public/"))))
+	// API
+	mux.Handle("DELETE /city/{id}", auth(handlers.DeleteCity(app, sessions_store)))
+	mux.Handle("GET /city/{id}/all-tiles", auth(handlers.GetCityTilesArtifacts(app)))
+	mux.Handle("PATCH /city/{id}/zoning/update", auth(handlers.UpdateZone(app)))
+	mux.Handle("PATCH /city/{id}/zoning/revert", auth(handlers.RevertZone(app)))
+	mux.Handle("PATCH /city/{id}/construction/build", auth(handlers.BuildArtifact(app)))
+	mux.Handle("PATCH /city/{id}/construction/build-pathway", auth(handlers.BuildPathway(app)))
+	mux.Handle("PATCH /city/{id}/construction/destroy", auth(handlers.DestroyArtifact(app)))
+	mux.Handle("GET /city/{id}/ordinances", auth(handlers.GetAllOrdinances(app)))
+	mux.Handle("PUT /city/{id}/ordinances/set", auth(handlers.SetOrdinances(app)))
+	mux.Handle("GET /city/{id}/kinds-budget", auth(handlers.GetAllKindsBudget(app)))
+	mux.Handle("PATCH /city/{id}/kinds-budget/update", auth(handlers.UpdateKindsBudget(app)))
+	mux.Handle("GET /city/{id}/traffic", auth(handlers.GetCityTraffic(app)))
+	mux.Handle("GET /city/{id}/sse", auth(handlers.ServerSideEvents(app)))
+	mux.Handle("GET /city/{id}/actionable-zones", auth(handlers.GetActionableZones(app)))
+	mux.Handle("GET /city/{id}/constructible-buildings", auth(handlers.GetConstructibleBuildings(app)))
+	mux.Handle(
+		"GET /city/{id}/constructible-natural",
+		auth(handlers.GetConstructibleNaturalArtifacts(app)),
+	)
+	mux.Handle(
+		"GET /city/{id}/constructible-transport",
+		auth(handlers.GetConstructibleTransportNetwork(app)),
+	)
+	// no auth middleware needed for login | logout | createFullCIty
+	mux.Handle("POST /city", handlers.CreateFullCity(app, sessions_store))
+	mux.Handle("POST /login", handlers.Login(app, sessions_store))
+	mux.Handle("GET /logout", handlers.Logout(sessions_store))
+
+	app_port := fmt.Sprintf(":%s", os.Getenv("APP_PORT"))
+	slog.Info("launching server", "port", app_port[1:])
+	err = http.ListenAndServe(app_port, middlewares.StrictURL(mux))
 	if err != nil {
 		slog.Error("could not launch server")
 		panic(err)

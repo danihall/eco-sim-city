@@ -3,6 +3,7 @@
  * a `ShadowDOM`. If the data is not null, it must be a `DocumentFragment`
  * or an array of `DocumentFragment`s. Finally, each `DocumentFragment` must have
  * an `HTMLElement` as its first child.
+ * FIXME comment.parentElement condition is weird - to check
  */
 function checkPotentialCorrectSlotUsage(component, comment, data) {
     if (data === null || data === undefined) {
@@ -19,9 +20,6 @@ function checkPotentialCorrectSlotUsage(component, comment, data) {
     }
     if (Array.isArray(data) &&
         data.every((item) => item instanceof DocumentFragment && item.firstElementChild)) {
-        return true;
-    }
-    if (data.constructor === Object && Object.keys(data).length === 0) {
         return true;
     }
     return false;

@@ -1,0 +1,26 @@
+sim-input-text {
+    display: block;
+    color: var(--black);
+
+    & > label {
+        & + input {
+            appearance: none;
+            display: block;
+            margin-top: var(--vertical-rythm-very-small);
+            padding-block: var(--padding-y-small);
+            padding-inline: var(--padding-x-small);
+            border-radius: var(--border-radius-small);
+            border: var(--border-1-dimmed);
+            background-color: var(--pure-white);
+            outline: none;
+
+            &::placeholder {
+                color: var(--grey-strong);
+            }
+
+            &:user-invalid {
+                border-color: var(--orange);
+            }
+        }
+    }
+}

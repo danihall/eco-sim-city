@@ -61,8 +61,9 @@ class Channel {
     async request(target, ...fields) {
         const [target_tag, target_id] = target.split("#");
         await customElements.whenDefined(target_tag);
-        const requestor_key = this.#getEffectiveKey(this.#owner);
-        const { target_instance, target_key } = this.#getInstanceAndKey(target_tag, target_id);
+        const requestor_key = this.#owner.key;
+        const target_instance = this.#getInstance(target_tag, target_id);
+        const target_key = target_instance.key;
         const requestor = `${requestor_key}->${target_key}`;
         const answerer = `${target_key}->${requestor_key}`;
         if (requests.has(answerer)) {
@@ -93,24 +94,13 @@ class Channel {
     /**
      * Throws if no instance was found.
      */
-    #getInstanceAndKey(target_tag, target_id) {
-        const instance = instances
-            .values()
-            .find((component) => component.localName === target_tag && (!target_id || component.id === target_id));
-        if (!instance) {
-            throw Error(`Cannot make request to "${target_tag}". No instance of "<${target_tag}>" exists!`);
+    #getInstance(tag, id) {
+        const target_instance = [...instances].find((component) => component.localName === tag && (!id || component.id === id));
+        if (!target_instance) {
+            const local_tag = id ? `${tag}#${id}` : tag;
+            throw Error(`Cannot make request to "${tag}". No instance of "<${local_tag}>" exists!`);
         }
-        return { target_instance: instance, target_key: this.#getEffectiveKey(instance) };
-    }
-    /**
-     * One might request something from another component by
-     * using "my-component" without specifying an `id` and that's okay.
-     * This function will get the `id` if it exists to be used as a key.
-     * This will allow to distinguish between different instances
-     * of the same components.
-     */
-    #getEffectiveKey(component) {
-        return component.id ? `${component.localName}#${component.id}` : component.localName;
+        return target_instance;
     }
     /**
      * Automatically unsubscribe from channel events.

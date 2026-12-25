@@ -1,0 +1,64 @@
+html {
+    background-color: var(--yellow);
+    --padding-inline: 24px;
+}
+
+body {
+    padding: 32px;
+    background-clip: content-box;
+    background-color: rgba(255, 255, 255, 0.9);
+
+    & > aside {
+        position: fixed;
+        top: 0;
+        right: var(--padding-inline);
+        height: 32px;
+        font-weight: bold;
+
+        & > ul {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            color: var(--pure-black-dimmed);
+            gap: 18px;
+
+            & a {
+                &:visited {
+                    color: var(--pure-black-dimmed);
+                }
+            }
+        }
+    }
+
+    & > main {
+        max-width: 800px;
+        margin: calc(var(--padding-y-large)) auto;
+
+        & > h1 {
+            color: var(--black);
+        }
+
+        & section {
+            margin-top: var(--vertical-rythm-medium);
+
+            & > p {
+                margin-top: var(--vertical-rythm-small);
+                color: var(--pure-black-dimmed);
+            }
+
+            &:first-of-type {
+                margin-top: calc(var(--vertical-rythm-medium) / 2);
+            }
+        }
+    }
+
+    & > footer {
+        max-width: 800px;
+        margin: calc(var(--padding-y-large) * 1.5) auto;
+        color: var(--black-dimmed);
+
+        & > p {
+            margin-top: var(--vertical-rythm-very-small);
+        }
+    }
+}

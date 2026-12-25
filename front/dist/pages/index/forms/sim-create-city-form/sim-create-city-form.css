@@ -1,0 +1,88 @@
+:host {
+    display: block;
+
+    & > form {
+        padding-bottom: var(--padding-y-medium);
+
+        & > header {
+            & > h2 {
+                color: var(--pure-black-dimmed);
+
+                &:last-of-type {
+                    display: inline-block;
+                    margin-top: var(--vertical-rythm-extra-small);
+                    padding-inline: var(--padding-x-small);
+                    padding-block: var(--padding-y-small);
+
+                    &.display-background {
+                        background-color: var(--yellow);
+                    }
+                }
+            }
+        }
+
+        & > div {
+            margin-top: var(--vertical-rythm-medium);
+
+            & > * {
+                margin-top: var(--vertical-rythm-small);
+                opacity: 0;
+                translate: 6px -2px;
+            }
+
+            & input {
+                width: 100%;
+            }
+        }
+
+        & > p.error {
+            margin-top: var(--vertical-rythm-small);
+            text-align: right;
+            color: var(--red);
+        }
+
+        & > footer {
+            & > sim-button-submit {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                opacity: 0;
+                translate: calc(var(--padding-x-large) / -2 + 20px) 50%;
+            }
+        }
+
+        &.make-appearance {
+            & > div > * {
+                animation: showElement;
+                animation-duration: 80ms;
+                animation-fill-mode: forwards;
+                animation-timing-function: ease-out;
+                animation-delay: calc((var(--index)) * 35ms);
+            }
+
+            & > footer {
+                & > sim-button-submit {
+                    animation: showButton;
+                    animation-duration: 600ms;
+                    animation-fill-mode: forwards;
+                    animation-timing-function: var(--spring-easing);
+                    animation-delay: 200ms;
+                }
+            }
+        }
+    }
+}
+
+@keyframes showElement {
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes showButton {
+    to {
+        opacity: 1;
+        translate: calc(var(--padding-x-large) / -2) 50%;
+    }
+}

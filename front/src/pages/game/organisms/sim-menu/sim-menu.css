@@ -1,0 +1,52 @@
+:host {
+    display: block;
+    height: 100%;
+    background-color: var(--black);
+
+    & > section {
+        --btn-width: 44px;
+        margin-left: var(--padding-x-medium);
+        border-radius: var(--border-radius-medium);
+        color: var(--black);
+        overflow: hidden;
+
+        &:not(:first-of-type) {
+            margin-top: var(--vertical-rythm-small);
+        }
+
+        & > header {
+            text-align: center;
+            padding-block: var(--padding-y-small);
+            background-color: var(--grey-strong);
+            cursor: default;
+        }
+
+        & > div {
+            display: flex;
+            gap: 1px;
+            border-top: var(--border-1);
+            border-color: var(--black);
+
+            & > button {
+                appearance: none;
+                display: block;
+                flex: 1;
+                height: calc(var(--btn-width) - 5px);
+                width: var(--btn-width);
+                border: none;
+                outline: none;
+                background-color: var(--grey-very-dimmed);
+                font-size: 1rem;
+
+                &:hover {
+                    background-color: var(--pure-white);
+                    cursor: pointer;
+
+                    &[data-dialog-id] {
+                        cursor: context-menu;
+                    }
+                }
+            }
+        }
+    }
+}

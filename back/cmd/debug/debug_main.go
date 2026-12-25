@@ -95,6 +95,7 @@ func main() {
 
 	// static routes and assets
 	mux.Handle("GET /", handlers.PageIndex())
+	mux.Handle("GET /game", handlers.PageGame())
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets/"))))
 	mux.Handle("GET /public/", http.StripPrefix("/public/", http.FileServer(http.Dir("./public/"))))
 	// API
@@ -111,6 +112,16 @@ func main() {
 	mux.Handle("PATCH /city/{id}/kinds-budget/update", auth(handlers.UpdateKindsBudget(app)))
 	mux.Handle("GET /city/{id}/traffic", auth(handlers.GetCityTraffic(app)))
 	mux.Handle("GET /city/{id}/sse", auth(handlers.ServerSideEvents(app)))
+	mux.Handle("GET /city/{id}/actionable-zones", auth(handlers.GetActionableZones(app)))
+	mux.Handle("GET /city/{id}/constructible-buildings", auth(handlers.GetConstructibleBuildings(app)))
+	mux.Handle(
+		"GET /city/{id}/constructible-natural",
+		auth(handlers.GetConstructibleNaturalArtifacts(app)),
+	)
+	mux.Handle(
+		"GET /city/{id}/constructible-transport",
+		auth(handlers.GetConstructibleTransportNetwork(app)),
+	)
 	// no auth middleware needed for login | logout | createFullCIty
 	mux.Handle("POST /city", handlers.CreateFullCity(app, sessions_store))
 	mux.Handle("POST /login", handlers.Login(app, sessions_store))
@@ -124,8 +135,3 @@ func main() {
 		panic(err)
 	}
 }
-
-// debug
-// mux.Handle("GET /debug/city/{id}/tiles", DebugGetTiles(queries))
-// mux.Handle("GET /debug/city/{id}/tiles-by-anchor", DebugGetTilesByAnchor(queries))
-// mux.Handle("GET /debug/city/{id}/quadrant-tiles", DebugGetQuadrantTiles(queries))

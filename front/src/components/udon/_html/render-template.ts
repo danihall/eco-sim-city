@@ -20,15 +20,19 @@ const templates_cache = new WeakMap<TemplateStringsArray, HTMLTemplateElement>()
  * so every instances of a given component share the same underlying template.
  * @see https://viperhtml.js.org/hyperhtml/documentation/#introduction-1
  *
- * **reactivity**
+ * **updating**
  *
  * We can use the comments priorly inserted in a template as "hints"
  * to bind reactive values directly to the DOM via functions and
- * a pre-defined update type (`TEXT`, `ATTR_STD`, `ATTR_BOOL`, `CLASS_BOOL`).
+ * a pre-defined update type (`TEXT`, `ATTR_STD`, `ATTR_BOOL`, `CLASS_BOOL`, `DATA`).
  *
  * So no virtual DOM is needed: every time a function bound to a
  * component instance's prop is called, we just simply execute the function
  * that "remembers" what DOM node we want to target, thanks to the closure.
+ *
+ * We just need to walk the template and find Comments that will tell the relevant update type.
+ * Once all updates are hooked, return the `DocumenFragment` which will be inserted in the DOM.
+ * FIXME write a small polyfill for `getOrInsertComputed`
  */
 function renderTemplate(component: any, parts: TemplateStringsArray, ...interpolations: unknown[]) {
   const template = templates_cache.getOrInsertComputed(parts, compileTemplate);
@@ -134,7 +138,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
           throw Error(errors.incorrect_slot_usage(component));
         }
         // If one wants to just render variable text,
-        // but with no initial_data, pass en empty string
+        // but with no initial_data, just pass an empty string
         if (typeof initial_data === "string" || typeof initial_data === "number") {
           const text_node = document.createTextNode(initial_data.toString());
 
@@ -167,7 +171,7 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
             const inserted_elements = _insertElements(initial_data, slot, range);
             elements_set.push(...inserted_elements);
           } else {
-            future_inject = document.createComment("sisi");
+            future_inject = document.createComment("<future_inject>");
             range.insertNode(future_inject);
           }
 
@@ -204,6 +208,9 @@ function renderTemplate(component: any, parts: TemplateStringsArray, ...interpol
   return fragment;
 }
 
+/**
+ * Since we use a `Range` to remove elements later, return the new children.
+ */
 function _insertElements(
   data: DocumentFragment | DocumentFragment[],
   slot: HTMLSlotElement | null,
@@ -227,6 +234,11 @@ function _insertElements(
   return children;
 }
 
+/**
+ * If elements were priorly injected, the `Range` instance can be updated
+ * to remove all old elements in one pass.
+ * @see https://calendar.perfplanet.com/2017/mutating-web-content-using-dom-ranges/
+ */
 function _removeElements(range: Range, elements_set: Element[], future_inject: Comment | null) {
   if (elements_set.length) {
     range.setStartBefore(elements_set.at(0)!);
@@ -239,14 +251,18 @@ function _removeElements(range: Range, elements_set: Element[], future_inject: C
 }
 
 /**
- *
+ * Each fragment located in a *<slot>* must be linked for normal behaviour to properly work.
  */
 function _linkToSlot(this: HTMLSlotElement, fragment: DocumentFragment) {
   [...fragment.children].forEach((element) => (element.slot = this.name));
 }
 
 /**
+ * If attribute is a Classlist:
+ * - if data's string is not empty, add all CSS class names
+ * - else clear ALL CSS classes - so beware if using in conjunction with `class:=any-class-name:=` togggle
  *
+ * If other attribute, do what you want.
  */
 function _setAttributeValue(name: string, data: string, target: Element) {
   if (name === "class") {

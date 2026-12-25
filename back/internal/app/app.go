@@ -37,33 +37,33 @@ func Boot(store cityhall.Store) *App {
 	city_hall := cityhall.New(store)
 
 	// game loops
-	// artifacts_placing_loop := simulation.NewArtifactPlacingLoop(city_hall)
-	// artifacts_completion_loop := simulation.NewArtifactsCompletionLoop(city_hall, event_bus)
-	// artifacts_abandonment_loop := simulation.NewArtifactAbandonmentLoop(city_hall, event_bus)
-	// employment_loop := simulation.NewEmploymentLoop(city_hall)
-	// traffic_loop := simulation.NewTrafficLoop(city_hall)
+	artifacts_placing_loop := simulation.NewArtifactPlacingLoop(city_hall)
+	artifacts_completion_loop := simulation.NewArtifactsCompletionLoop(city_hall, event_bus)
+	artifacts_abandonment_loop := simulation.NewArtifactAbandonmentLoop(city_hall, event_bus)
+	employment_loop := simulation.NewEmploymentLoop(city_hall)
+	traffic_loop := simulation.NewTrafficLoop(city_hall)
 
 	sim.SetGameLoops(
-	// gameloops.GameLoop{
-	// 	Ticker: artifacts_placing_loop,
-	// 	Chunks: artifacts_placing_loop.Chunks,
-	// },
-	// gameloops.GameLoop{
-	// 	Ticker: artifacts_completion_loop,
-	// 	Chunks: artifacts_completion_loop.Chunks,
-	// },
-	// gameloops.GameLoop{
-	// 	Ticker: artifacts_abandonment_loop,
-	// 	Chunks: artifacts_abandonment_loop.Chunks,
-	// },
-	// gameloops.GameLoop{
-	// 	Ticker: employment_loop,
-	// 	Chunks: employment_loop.Chunks,
-	// },
-	// gameloops.GameLoop{
-	// 	Ticker: traffic_loop,
-	// 	Chunks: traffic_loop.Chunks,
-	// },
+		gameloops.GameLoop{
+			Ticker: artifacts_placing_loop,
+			Chunks: artifacts_placing_loop.Chunks,
+		},
+		gameloops.GameLoop{
+			Ticker: artifacts_completion_loop,
+			Chunks: artifacts_completion_loop.Chunks,
+		},
+		gameloops.GameLoop{
+			Ticker: artifacts_abandonment_loop,
+			Chunks: artifacts_abandonment_loop.Chunks,
+		},
+		gameloops.GameLoop{
+			Ticker: employment_loop,
+			Chunks: employment_loop.Chunks,
+		},
+		gameloops.GameLoop{
+			Ticker: traffic_loop,
+			Chunks: traffic_loop.Chunks,
+		},
 	)
 
 	// listeners tile-change event

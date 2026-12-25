@@ -23,6 +23,7 @@ type Relation struct {
 
 type SuperKindKinds struct {
 	Name  core.SuperKindType
+	Label string
 	Kinds []core.KindType
 }
 
@@ -117,6 +118,12 @@ var ArtifactsRelations = map[core.ArtifactType]core.ArtifactRelation{
 {{- end}}
 }
 
+var SuperKindsLabels = map[core.SuperKindType]string{
+{{- range .SuperKinds}}
+	core.{{ .Name}}: "{{ .Label}}",
+{{- end}}
+}
+
 var SuperKinds = map[core.SuperKindType][]core.KindType{
 {{- range .SuperKinds}}
 	core.{{ .Name}}: []core.KindType{
@@ -176,6 +183,7 @@ func main() {
 	for index, super_kind := range all_super_kinds {
 		generator_data.SuperKinds = append(generator_data.SuperKinds, SuperKindKinds{
 			Name:  super_kind.Name,
+			Label: super_kind.Label,
 			Kinds: []core.KindType{},
 		})
 

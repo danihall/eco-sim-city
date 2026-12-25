@@ -1,4 +1,4 @@
-import type { CameraState } from "components";
+import type { CameraState } from "../pages/game/organisms/sim-city/sim-city.js";
 import * as C from "../constants/_index.js";
 
 function cubeRound(q_frac: number, r_frac: number): { q: number; r: number } {
@@ -36,8 +36,8 @@ function pixelToHex(world_x: number, world_y: number): { q: number; r: number; o
 }
 
 function getPositionFromPointer(event: PointerEvent, camera: CameraState) {
-  const x = event.clientX / camera!.zoom + camera!.x;
-  const y = event.clientY / camera!.zoom + camera!.y;
+  const x = event.offsetX / camera!.zoom + camera!.x;
+  const y = event.offsetY / camera!.zoom + camera!.y;
 
   return pixelToHex(x, y);
 }

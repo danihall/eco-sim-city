@@ -10,7 +10,7 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-// EnactOrdinance is a user action.
+// GetAllOrdinances is a user action.
 func GetAllOrdinances(
 	ctx context.Context,
 	d *cityhall.Deputies,

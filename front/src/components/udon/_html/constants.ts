@@ -1,4 +1,6 @@
-// These could be numbers for slightly better performance.
+/**
+ * These could be numbers for slightly better performance but that's not the point.
+ */
 const TEXT_OR_ELEMENT = "text_or_el";
 const ATTR_STD = "attr_std";
 const ATTR_BOOL = "attr_bool";

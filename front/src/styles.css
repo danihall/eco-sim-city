@@ -22,6 +22,7 @@ body {
 
     --grey: #fffef9;
     --grey-dimmed: #f2f2e5;
+    --grey-very-dimmed: #e3e3d4;
     --grey-strong: #bfbfbf;
     --grey-very-strong: #9e9d9b;
 
@@ -44,15 +45,19 @@ body {
     --shadow-2: 2px 6px 16px 0px rgba(0, 0, 0, 0.3);
     --shadow-3: 0px 2px 1px 0px rgba(0, 0, 0, 0.1);
 
-    --main-padding: 5rem;
     --border-1: 1px solid var(--grey-strong);
     --border-2: 2px solid var(--grey-strong);
+    --border-3: 3px solid var(--pure-black-dimmed);
+    --border-4: 4px solid var(--pure-black-dimmed);
+    --border-6: 6px solid var(--pure-black-dimmed);
     --border-1-dimmed: 1px solid var(--grey-dimmed);
-    --border-2-dimmed: 1px solid var(--grey-dimmed);
+    --border-2-dimmed: 2px solid var(--grey-dimmed);
     --border-radius-small: 4px;
     --border-radius-medium: 7px;
     --border-radius-large: 12px;
 
+    --padding-x-very-small: 6px;
+    --padding-y-very-small: 4px;
     --padding-x-small: 12px;
     --padding-y-small: 5px;
     --padding-x-medium: 16px;
@@ -61,7 +66,8 @@ body {
     --padding-y-large: 32px;
 
     --vertical-rythm-extra-small: 4px;
-    --vertical-rythm-very-small: 10px;
+    --vertical-rythm-very-small: 7px;
+    --vertical-rythm-smaller: 12px;
     --vertical-rythm-small: 18px;
     --vertical-rythm-medium: 32px;
 
@@ -101,20 +107,6 @@ body {
         1.004 83.8%,
         1
     );
-}
-
-main {
-    display: flex;
-    position: relative;
-    height: 90%;
-
-    & > sim-city {
-        flex: 0 0 85%;
-    }
-
-    & > aside {
-        flex: 1;
-    }
 }
 
 ul {
@@ -158,5 +150,17 @@ hr {
 .has-underline--small {
     text-decoration: underline;
     text-decoration-thickness: 3px;
+    text-decoration-color: var(--underline-color, var(--grey-dimmed));
+}
+
+.has-underline--smaller {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--underline-color, var(--grey-dimmed));
+}
+
+.has-underline--smallest {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-decoration-color: var(--underline-color, var(--grey-dimmed));
 }
